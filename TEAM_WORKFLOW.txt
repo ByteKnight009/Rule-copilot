@@ -1,0 +1,137 @@
+@"
+================================================================================
+MOBILEFORCE RULE COPILOT - 48-HOUR TEAM WORKFLOW & ARCHITECTURE GUIDE
+================================================================================
+
+1. INITIAL SETUP (FOR BOTH TEAMMATES)
+--------------------------------------------------------------------------------
+1. Clone the repository (if you haven't already):
+   git clone <REPO_URL>
+   cd rule-copilot-kit
+
+2. Create and activate a virtual environment:
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+
+3. Install dependencies:
+   pip install -r requirements.txt
+
+4. Configure your LLM environment variables (create a .env file in root, NEVER commit it):
+   # For Cloud API (OpenAI / Groq / Gemini OpenAI-compat):
+   LLM_BASE_URL=https://api.openai.com/v1
+   LLM_API_KEY=your_api_key_here
+   LLM_MODEL=gpt-4o
+
+   # For Local Open-Weight Model (Ollama):
+   # LLM_BASE_URL=http://localhost:11434/v1
+   # LLM_API_KEY=ollama
+   # LLM_MODEL=qwen2.5-coder:7b
+
+
+2. GIT WORKFLOW (HOW TO WORK IN PARALLEL WITHOUT CONFLICTS)
+--------------------------------------------------------------------------------
+RULE #1: Never edit the same file at the same time. We have split file ownership
+strictly between Member A and Member B.
+
+- Member A works on branch: feat/member-a-engine
+  git checkout -b feat/member-a-engine
+
+- Member B works on branch: feat/member-b-prompts
+  git checkout -b feat/member-b-prompts
+
+Every 3-4 hours, sync with main:
+  git add .
+  git commit -m "feat: update module"
+  git push origin <your-branch-name>
+  # Merge into main on GitHub or locally:
+  git checkout main
+  git pull origin main
+  git merge <your-branch-name>
+  git push origin main
+  git checkout <your-branch-name>
+
+
+3. FILE OWNERSHIP & RESPONSIBILITIES (50/50 SPLIT)
+--------------------------------------------------------------------------------
+SHARED FILES (Locked - coordinate before changing):
+- copilot/contracts.py        -> Data classes connecting Member A and Member B
+- copilot/llm.py              -> OpenAI / Local Ollama wrapper
+- copilot/context_builder.py  -> Formats catalog, template & 7 rules for prompts
+
+MEMBER A (Engine, Self-Testing Loop, CLI & Unit Tests):
+- copilot/__main__.py         -> CLI runner (--requests, --clarifications, --out)
+- copilot/orchestrator.py     -> Main pipeline + Validator/Simulator repair loop
+- copilot/self_test.py        -> Synthetic boundary quote generator & ctx.run() checker
+- tests/                      -> Unit tests for components
+- docs/user_guide.md          -> Admin usage guide with example session
+- docs/developer_guide.md     -> Setup, local/cloud config, adding new action type
+
+MEMBER B (Triage Router, MFEL Rule Generation & Design Doc):
+- copilot/triage.py           -> Classifies request: 'rules', 'unsupported', 'already_covered',
+                                 detects 'replaces' (edits), & decides if clarification is needed
+- copilot/rule_gen.py         -> Generates valid Rule JSON + MFEL expressions, and repairs
+                                 rules when given validator/simulator error feedback
+- docs/design_document.md     -> 5-page Design Document (Architecture, tradeoffs, dev results)
+- docs/contributions.md       -> Work split summary
+
+
+4. MODULE INTERFACE CONTRACTS (DO NOT BREAK THESE SIGNATURES)
+--------------------------------------------------------------------------------
+In copilot/triage.py (Member B):
+  def analyze_request(request_id: str, request_text: str, prompt_ctx: str, llm) -> TriageDecision
+
+In copilot/rule_gen.py (Member B):
+  def generate_or_repair_rules(
+      request_text: str,
+      clarifications: list[dict],
+      replaces: list[str],
+      prompt_ctx: str,
+      llm,
+      previous_rules: list[dict] = None,
+      error_feedback: list[str] = None,
+  ) -> RuleDraft
+
+In copilot/self_test.py (Member A):
+  def run_self_tests(
+      request_text: str,
+      clarifications: list[dict],
+      rules: list[dict],
+      replaces: list[str],
+      ctx,
+      prompt_ctx: str,
+      llm,
+  ) -> tuple[bool, list[dict], list[str]]
+  # Returns: (all_passed: bool, self_tests_for_response: list[dict], failure_reasons: list[str])
+
+
+5. ESSENTIAL COMMANDS FOR TESTING & SCORING
+--------------------------------------------------------------------------------
+1. Run our batch CLI on the development set:
+   python -m copilot --requests dev/requests.json --clarifications dev/clarifications.json --out responses/
+
+2. Score our generated responses using Mobileforce's official scorer:
+   python -m rulesim score --responses responses/ --set dev
+
+3. Validate a single generated response file manually:
+   python -m rulesim validate responses/R01.json
+
+4. Run a single quote through the simulator manually:
+   python -m rulesim run --rules responses/R01.json --quote some_quote.json
+
+
+6. CRITICAL GRADING RULES TO REMEMBER
+--------------------------------------------------------------------------------
+- NEVER peek at clarifications.json answers before deciding whether to ask a question.
+  Asking unnecessary questions or failing to ask on ambiguous requests loses points.
+- If outcome is 'unsupported' or 'already_covered', both 'rules' and 'replaces' MUST be [].
+- Every returned rule MUST pass validate_rules() (JSON schema, MFEL syntax, exact product
+  codes/names, valid categories, valid sections, valid approver groups).
+- For quantity sync rules ("1 per server, remove when gone"), emit TWO rules:
+  1) addDeleteProduct (triggerOrder 10)
+  2) setQuantity (triggerOrder 20)
+- For updatePrice rules, triggerParams MUST be {"stage": "lineItemSubtotal"}.
+"@ | Out-File -FilePath TEAM_WORKFLOW.txt -Encoding utf8
+
+git add TEAM_WORKFLOW.txt
+git commit -m "docs: add TEAM_WORKFLOW.txt for parallel team development"
+git push origin main
