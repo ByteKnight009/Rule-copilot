@@ -1,0 +1,121 @@
+{
+  "requestId": "R02",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "LargeWirelessNeedsSurvey",
+      "explanation": "Warns, without blocking, when a quote has over 20 access points and no site survey.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "validate",
+      "triggerAction": "",
+      "triggerCondition": "CAT_QTY('Hardware/Networking/Wireless', 'hardware') > 20 && !HAS_PROD('KS-PS-SURVEY', 'services')",
+      "triggerParams": {},
+      "triggerOrder": 100,
+      "triggerStop": false,
+      "actionType": "warning",
+      "actionParams": {
+        "message": "This quote has more than 20 access points. Consider adding a predictive wireless site survey."
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Warns, without blocking, when a quote has over 20 access points and no site survey.",
+  "selfTests": [
+    {
+      "description": "21 indoor APs, no survey",
+      "quote": {
+        "quoteId": "R02-a",
+        "description": "21 indoor APs, no survey",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 21
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "warning: This quote has more than 20 access points. Consider adding a predictive wireless site survey.",
+      "passed": true
+    },
+    {
+      "description": "21 indoor APs with a survey",
+      "quote": {
+        "quoteId": "R02-b",
+        "description": "21 indoor APs with a survey",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 21
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-PS-SURVEY",
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    },
+    {
+      "description": "Exactly 20 APs (boundary)",
+      "quote": {
+        "quoteId": "R02-c",
+        "description": "Exactly 20 APs (boundary)",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 20
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    },
+    {
+      "description": "Indoor and outdoor APs totaling 21",
+      "quote": {
+        "quoteId": "R02-d",
+        "description": "Indoor and outdoor APs totaling 21",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 15
+            },
+            {
+              "code": "BLN-AP7-OUT",
+              "quantity": 6
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "warning: This quote has more than 20 access points. Consider adding a predictive wireless site survey.",
+      "passed": true
+    }
+  ]
+}

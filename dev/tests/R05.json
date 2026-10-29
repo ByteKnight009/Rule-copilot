@@ -1,0 +1,368 @@
+{
+  "requestId": "R05",
+  "cases": [
+    {
+      "id": "R05-a",
+      "description": "One server, 16 modules (boundary)",
+      "quote": {
+        "quoteId": "R05-a",
+        "description": "One server, 16 modules (boundary)",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 1
+            },
+            {
+              "code": "ARC-MEM-32G",
+              "quantity": 16
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R05-a",
+        "configurationChanges": [
+          "added KS-INST-SRV x1 to services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "name": "Arcadia R450 2U Rack Server",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 7900.0,
+              "systemTotal": 7900.0,
+              "netTotal": 7900.0
+            },
+            {
+              "code": "ARC-MEM-32G",
+              "name": "Arcadia 32GB DDR5 RDIMM Memory Module",
+              "quantity": 16.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 6720.0,
+              "systemTotal": 6720.0,
+              "netTotal": 6720.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "name": "Server installation and rack/stack",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 650.0,
+              "systemTotal": 650.0,
+              "netTotal": 650.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 14620.0,
+            "net": 14620.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 650.0,
+            "net": 650.0
+          }
+        },
+        "quoteListTotal": 15270.0,
+        "quoteNetTotal": 15270.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddServerInstall",
+          "SyncServerInstallQty",
+          "ServersWithoutBackup"
+        ]
+      }
+    },
+    {
+      "id": "R05-b",
+      "description": "One server, 17 modules",
+      "quote": {
+        "quoteId": "R05-b",
+        "description": "One server, 17 modules",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 1
+            },
+            {
+              "code": "ARC-MEM-32G",
+              "quantity": 17
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R05-b",
+        "configurationChanges": [
+          "added KS-INST-SRV x1 to services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "name": "Arcadia R450 2U Rack Server",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 7900.0,
+              "systemTotal": 7900.0,
+              "netTotal": 7900.0
+            },
+            {
+              "code": "ARC-MEM-32G",
+              "name": "Arcadia 32GB DDR5 RDIMM Memory Module",
+              "quantity": 17.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 7140.0,
+              "systemTotal": 7140.0,
+              "netTotal": 7140.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "name": "Server installation and rack/stack",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 650.0,
+              "systemTotal": 650.0,
+              "netTotal": 650.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 15040.0,
+            "net": 15040.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 650.0,
+            "net": 650.0
+          }
+        },
+        "quoteListTotal": 15690.0,
+        "quoteNetTotal": 15690.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+          },
+          {
+            "type": "warning",
+            "message": "This quote has more than 16 memory modules per server. Check the server configuration."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddServerInstall",
+          "SyncServerInstallQty",
+          "ServersWithoutBackup",
+          "MemoryPerServerLimit"
+        ]
+      }
+    },
+    {
+      "id": "R05-c",
+      "description": "Rack and tower server, 20 modules",
+      "quote": {
+        "quoteId": "R05-c",
+        "description": "Rack and tower server, 20 modules",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "quantity": 1
+            },
+            {
+              "code": "ARC-T150-B",
+              "quantity": 1
+            },
+            {
+              "code": "ARC-MEM-32G",
+              "quantity": 20
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R05-c",
+        "configurationChanges": [
+          "added KS-INST-SRV x2 to services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "name": "Arcadia R250 1U Rack Server",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 4850.0,
+              "systemTotal": 4850.0,
+              "netTotal": 4850.0
+            },
+            {
+              "code": "ARC-T150-B",
+              "name": "Arcadia T150 Tower Server",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 2950.0,
+              "systemTotal": 2950.0,
+              "netTotal": 2950.0
+            },
+            {
+              "code": "ARC-MEM-32G",
+              "name": "Arcadia 32GB DDR5 RDIMM Memory Module",
+              "quantity": 20.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 8400.0,
+              "systemTotal": 8400.0,
+              "netTotal": 8400.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "name": "Server installation and rack/stack",
+              "quantity": 2.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 1300.0,
+              "systemTotal": 1300.0,
+              "netTotal": 1300.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 16200.0,
+            "net": 16200.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 1300.0,
+            "net": 1300.0
+          }
+        },
+        "quoteListTotal": 17500.0,
+        "quoteNetTotal": 17500.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddServerInstall",
+          "SyncServerInstallQty",
+          "ServersWithoutBackup"
+        ]
+      }
+    },
+    {
+      "id": "R05-d",
+      "description": "Memory with no servers",
+      "quote": {
+        "quoteId": "R05-d",
+        "description": "Memory with no servers",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-MEM-32G",
+              "quantity": 4
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R05-d",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-MEM-32G",
+              "name": "Arcadia 32GB DDR5 RDIMM Memory Module",
+              "quantity": 4.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 1680.0,
+              "systemTotal": 1680.0,
+              "netTotal": 1680.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 1680.0,
+            "net": 1680.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 1680.0,
+        "quoteNetTotal": 1680.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote has more than 16 memory modules per server. Check the server configuration."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "MemoryPerServerLimit"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "requestId": "R22",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "LargeServerQuoteNeedsBackup",
+      "explanation": "Blocks quotes with 5 or more servers and no Cloud Backup.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "validate",
+      "triggerAction": "",
+      "triggerCondition": "CAT_QTY('Hardware/Servers', 'hardware') >= 5 && !HAS_PROD('HAL-BKP-MO', 'software')",
+      "triggerParams": {},
+      "triggerOrder": 50,
+      "triggerStop": false,
+      "actionType": "error",
+      "actionParams": {
+        "message": "Quotes with 5 or more servers must include Halcyon Cloud Backup."
+      }
+    },
+    {
+      "name": "ServersWithoutBackupSmall",
+      "explanation": "Warns when a quote has 1 to 4 servers and no Cloud Backup.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "validate",
+      "triggerAction": "",
+      "triggerCondition": "CAT_QTY('Hardware/Servers', 'hardware') > 0 && CAT_QTY('Hardware/Servers', 'hardware') < 5 && !HAS_PROD('HAL-BKP-MO', 'software')",
+      "triggerParams": {},
+      "triggerOrder": 51,
+      "triggerStop": false,
+      "actionType": "warning",
+      "actionParams": {
+        "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+      }
+    }
+  ],
+  "replaces": [
+    "ServersWithoutBackup"
+  ],
+  "clarifications": [],
+  "explanation": "Blocks quotes with 5 or more servers and no Cloud Backup. Warns when a quote has 1 to 4 servers and no Cloud Backup.",
+  "selfTests": [
+    {
+      "description": "5 servers, no backup",
+      "quote": {
+        "quoteId": "R22-a",
+        "description": "5 servers, no backup",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "quantity": 5
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x5 to services; error: Quotes with 5 or more servers must include Halcyon Cloud Backup.",
+      "passed": true
+    },
+    {
+      "description": "4 servers, no backup",
+      "quote": {
+        "quoteId": "R22-b",
+        "description": "4 servers, no backup",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "quantity": 4
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x4 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "5 servers with backup",
+      "quote": {
+        "quoteId": "R22-c",
+        "description": "5 servers with backup",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "quantity": 5
+            }
+          ],
+          "software": [
+            {
+              "code": "HAL-BKP-MO",
+              "quantity": 10
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x5 to services",
+      "passed": true
+    }
+  ]
+}

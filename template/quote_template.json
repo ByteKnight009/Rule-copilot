@@ -1,0 +1,152 @@
+{
+  "quoteTemplate": "Kestrel Standard Quote",
+  "productGroups": [
+    {
+      "name": "hardware",
+      "label": "Hardware"
+    },
+    {
+      "name": "software",
+      "label": "Software"
+    },
+    {
+      "name": "services",
+      "label": "Services"
+    }
+  ],
+  "approverGroups": [
+    "Sales Managers",
+    "VP Sales"
+  ],
+  "rules": [
+    {
+      "name": "RestrictHardwareSection",
+      "explanation": "Only products in the Hardware category can be added to the Hardware section.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "pageLoad",
+      "triggerAction": "",
+      "triggerCondition": "1",
+      "triggerParams": {},
+      "triggerOrder": 1,
+      "triggerStop": false,
+      "actionType": "restrictProductGroup",
+      "actionParams": {
+        "category": "Hardware",
+        "group": "hardware"
+      }
+    },
+    {
+      "name": "RestrictSoftwareSection",
+      "explanation": "Only products in the Software category can be added to the Software section.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "pageLoad",
+      "triggerAction": "",
+      "triggerCondition": "1",
+      "triggerParams": {},
+      "triggerOrder": 2,
+      "triggerStop": false,
+      "actionType": "restrictProductGroup",
+      "actionParams": {
+        "category": "Software",
+        "group": "software"
+      }
+    },
+    {
+      "name": "RestrictServicesSection",
+      "explanation": "Only products in the Services category can be added to the Services section.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "pageLoad",
+      "triggerAction": "",
+      "triggerCondition": "1",
+      "triggerParams": {},
+      "triggerOrder": 3,
+      "triggerStop": false,
+      "actionType": "restrictProductGroup",
+      "actionParams": {
+        "category": "Services",
+        "group": "services"
+      }
+    },
+    {
+      "name": "AddServerInstall",
+      "explanation": "Adds Server installation and rack/stack to Services when the quote has the matching hardware, and removes it when that hardware is gone.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "updateProductGroup",
+      "triggerAction": "",
+      "triggerCondition": "CAT_QTY('Hardware/Servers', 'hardware') > 0",
+      "triggerParams": {},
+      "triggerOrder": 10,
+      "triggerStop": false,
+      "actionType": "addDeleteProduct",
+      "actionParams": {
+        "product": "Server installation and rack/stack",
+        "productCode": "KS-INST-SRV",
+        "group": "services",
+        "quantity": "=CAT_QTY('Hardware/Servers', 'hardware')"
+      }
+    },
+    {
+      "name": "SyncServerInstallQty",
+      "explanation": "Keeps the Server installation and rack/stack quantity equal to the number of matching hardware units.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "updateProductGroup",
+      "triggerAction": "",
+      "triggerCondition": "CAT_QTY('Hardware/Servers', 'hardware') > 0",
+      "triggerParams": {},
+      "triggerOrder": 20,
+      "triggerStop": false,
+      "actionType": "setQuantity",
+      "actionParams": {
+        "product": "Server installation and rack/stack",
+        "productCode": "KS-INST-SRV",
+        "group": "services",
+        "quantity": "=CAT_QTY('Hardware/Servers', 'hardware')"
+      }
+    },
+    {
+      "name": "ServersWithoutBackup",
+      "explanation": "Warns (without blocking) when servers are quoted without Cloud Backup.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "validate",
+      "triggerAction": "",
+      "triggerCondition": "CAT_QTY('Hardware/Servers', 'hardware') > 0 && !HAS_PROD('HAL-BKP-MO', 'software')",
+      "triggerParams": {},
+      "triggerOrder": 50,
+      "triggerStop": false,
+      "actionType": "warning",
+      "actionParams": {
+        "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+      }
+    },
+    {
+      "name": "ManagerApprovalDiscount",
+      "explanation": "Requires Sales Managers approval when the quote's total discount from list, including automatic discounts, is more than 15%.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Approval",
+      "triggerType": "checkApproval",
+      "triggerAction": "",
+      "triggerCondition": "(hardware_cpq_list_subtotal + software_cpq_list_subtotal + services_cpq_list_subtotal) > 0 && (hardware_cpq_net_subtotal + software_cpq_net_subtotal + services_cpq_net_subtotal) < 0.85 * (hardware_cpq_list_subtotal + software_cpq_list_subtotal + services_cpq_list_subtotal)",
+      "triggerParams": {},
+      "triggerOrder": 10,
+      "triggerStop": false,
+      "actionType": "needsApproval",
+      "actionParams": {
+        "reason": "Total discount exceeds 15% of list price",
+        "approver": "Sales Managers"
+      }
+    }
+  ]
+}

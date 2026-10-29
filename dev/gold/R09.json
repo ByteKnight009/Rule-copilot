@@ -1,0 +1,143 @@
+{
+  "requestId": "R09",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "AddApPatchCables",
+      "explanation": "Adds Cat6 7 ft patch cable at two per access point, in packs of 10, and removes it when no longer needed.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "updateProductGroup",
+      "triggerAction": "",
+      "triggerCondition": "CAT_QTY('Hardware/Networking/Wireless', 'hardware') > 0",
+      "triggerParams": {},
+      "triggerOrder": 40,
+      "triggerStop": false,
+      "actionType": "addDeleteProduct",
+      "actionParams": {
+        "product": "Cat6 7 ft patch cable",
+        "productCode": "KS-CAT6-07",
+        "group": "hardware",
+        "quantity": "=INT((2 * CAT_QTY('Hardware/Networking/Wireless', 'hardware') + 9) / 10) * 10"
+      }
+    },
+    {
+      "name": "SyncApPatchCablesQty",
+      "explanation": "Keeps the Cat6 7 ft patch cable quantity in step at two per access point, in packs of 10.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "updateProductGroup",
+      "triggerAction": "",
+      "triggerCondition": "CAT_QTY('Hardware/Networking/Wireless', 'hardware') > 0",
+      "triggerParams": {},
+      "triggerOrder": 45,
+      "triggerStop": false,
+      "actionType": "setQuantity",
+      "actionParams": {
+        "product": "Cat6 7 ft patch cable",
+        "productCode": "KS-CAT6-07",
+        "group": "hardware",
+        "quantity": "=INT((2 * CAT_QTY('Hardware/Networking/Wireless', 'hardware') + 9) / 10) * 10"
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Adds Cat6 7 ft patch cable at two per access point, in packs of 10, and removes it when no longer needed. Keeps the Cat6 7 ft patch cable quantity in step at two per access point, in packs of 10.",
+  "selfTests": [
+    {
+      "description": "3 APs",
+      "quote": {
+        "quoteId": "R09-a",
+        "description": "3 APs",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 3
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-CAT6-07 x10 to hardware",
+      "passed": true
+    },
+    {
+      "description": "10 APs",
+      "quote": {
+        "quoteId": "R09-b",
+        "description": "10 APs",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 10
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-CAT6-07 x20 to hardware",
+      "passed": true
+    },
+    {
+      "description": "11 APs across two models",
+      "quote": {
+        "quoteId": "R09-c",
+        "description": "11 APs across two models",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 8
+            },
+            {
+              "code": "BLN-AP7-OUT",
+              "quantity": 3
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-CAT6-07 x30 to hardware",
+      "passed": true
+    },
+    {
+      "description": "Cables left on a quote with no APs",
+      "quote": {
+        "quoteId": "R09-d",
+        "description": "Cables left on a quote with no APs",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-SW24-G2",
+              "quantity": 1
+            },
+            {
+              "code": "KS-CAT6-07",
+              "quantity": 10
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "removed KS-CAT6-07 from hardware",
+      "passed": true
+    }
+  ]
+}

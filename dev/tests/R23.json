@@ -1,0 +1,237 @@
+{
+  "requestId": "R23",
+  "cases": [
+    {
+      "id": "R23-a",
+      "description": "Tower servers only",
+      "quote": {
+        "quoteId": "R23-a",
+        "description": "Tower servers only",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-T150-B",
+              "quantity": 2
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R23-a",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-T150-B",
+              "name": "Arcadia T150 Tower Server",
+              "quantity": 2.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 5900.0,
+              "systemTotal": 5900.0,
+              "netTotal": 5900.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 5900.0,
+            "net": 5900.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 5900.0,
+        "quoteNetTotal": 5900.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "ServersWithoutBackup"
+        ]
+      }
+    },
+    {
+      "id": "R23-b",
+      "description": "Rack and tower servers",
+      "quote": {
+        "quoteId": "R23-b",
+        "description": "Rack and tower servers",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "quantity": 2
+            },
+            {
+              "code": "ARC-T150-B",
+              "quantity": 2
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R23-b",
+        "configurationChanges": [
+          "added KS-INST-SRV x2 to services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "name": "Arcadia R250 1U Rack Server",
+              "quantity": 2.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 9700.0,
+              "systemTotal": 9700.0,
+              "netTotal": 9700.0
+            },
+            {
+              "code": "ARC-T150-B",
+              "name": "Arcadia T150 Tower Server",
+              "quantity": 2.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 5900.0,
+              "systemTotal": 5900.0,
+              "netTotal": 5900.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "name": "Server installation and rack/stack",
+              "quantity": 2.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 1300.0,
+              "systemTotal": 1300.0,
+              "netTotal": 1300.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 15600.0,
+            "net": 15600.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 1300.0,
+            "net": 1300.0
+          }
+        },
+        "quoteListTotal": 16900.0,
+        "quoteNetTotal": 16900.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddRackServerInstall",
+          "SyncRackServerInstallQty",
+          "ServersWithoutBackup"
+        ]
+      }
+    },
+    {
+      "id": "R23-c",
+      "description": "Installation left on a tower-only quote",
+      "quote": {
+        "quoteId": "R23-c",
+        "description": "Installation left on a tower-only quote",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-T150-B",
+              "quantity": 3
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "quantity": 3
+            }
+          ]
+        }
+      },
+      "expected": {
+        "quoteId": "R23-c",
+        "configurationChanges": [
+          "removed KS-INST-SRV from services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-T150-B",
+              "name": "Arcadia T150 Tower Server",
+              "quantity": 3.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 8850.0,
+              "systemTotal": 8850.0,
+              "netTotal": 8850.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 8850.0,
+            "net": 8850.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 8850.0,
+        "quoteNetTotal": 8850.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "ServersWithoutBackup"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "requestId": "R24",
+  "outcome": "rules",
+  "rules": [],
+  "replaces": [
+    "ManagerApprovalDiscount"
+  ],
+  "clarifications": [],
+  "explanation": "Removes the requirement: the existing rule is deleted and nothing replaces it.",
+  "selfTests": [
+    {
+      "description": "About 18.5% total discount",
+      "quote": {
+        "quoteId": "R24-a",
+        "description": "About 18.5% total discount",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 4,
+              "userDiscount": 20,
+              "userDiscountType": "percent"
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x4 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    }
+  ]
+}

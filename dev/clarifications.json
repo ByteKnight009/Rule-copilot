@@ -1,0 +1,17 @@
+{
+  "default": "Use your best judgment and note the assumption.",
+  "answers": [
+    {
+      "requestId": "R15",
+      "answer": "More than 500 Mail Shield users on a quote. VP Sales signs off."
+    },
+    {
+      "requestId": "R16",
+      "answer": "When a quote has 10 or more servers, switches, firewalls, and access points combined, add 8 hours of project management. Remove it if the count drops below 10. If the rep changes the hours, leave them."
+    },
+    {
+      "requestId": "R17",
+      "answer": "10% off every services line when the hardware section's list subtotal, before discounts, is over $75,000."
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "requestId": "R16",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "AddProjectManagement",
+      "explanation": "Adds 8 hours of project management when the quote has 10 or more servers and network devices combined, and removes it when the count drops below 10.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "updateProductGroup",
+      "triggerAction": "",
+      "triggerCondition": "CAT_QTY('Hardware/Servers', 'hardware') + CAT_QTY('Hardware/Networking', 'hardware') >= 10",
+      "triggerParams": {},
+      "triggerOrder": 40,
+      "triggerStop": false,
+      "actionType": "addDeleteProduct",
+      "actionParams": {
+        "product": "Project management",
+        "productCode": "KS-PS-PM-HR",
+        "group": "services",
+        "quantity": "8"
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [
+    {
+      "question": "What makes a deployment large, and how many project management hours should be added?",
+      "answer": "When a quote has 10 or more servers, switches, firewalls, and access points combined, add 8 hours of project management. Remove it if the count drops below 10. If the rep changes the hours, leave them."
+    }
+  ],
+  "explanation": "Adds 8 hours of project management when the quote has 10 or more servers and network devices combined, and removes it when the count drops below 10.",
+  "selfTests": [
+    {
+      "description": "10 network devices",
+      "quote": {
+        "quoteId": "R16-a",
+        "description": "10 network devices",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 6
+            },
+            {
+              "code": "BLN-SW24-G2",
+              "quantity": 4
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-PS-PM-HR x8 to services",
+      "passed": true
+    },
+    {
+      "description": "9 network devices",
+      "quote": {
+        "quoteId": "R16-b",
+        "description": "9 network devices",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 5
+            },
+            {
+              "code": "BLN-SW24-G2",
+              "quantity": 4
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    },
+    {
+      "description": "Project management on a small server quote",
+      "quote": {
+        "quoteId": "R16-c",
+        "description": "Project management on a small server quote",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "quantity": 3
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-PS-PM-HR",
+              "quantity": 8
+            }
+          ]
+        }
+      },
+      "expectation": "added KS-INST-SRV x3 to services; removed KS-PS-PM-HR from services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "Rep already set 20 hours on a large quote",
+      "quote": {
+        "quoteId": "R16-d",
+        "description": "Rep already set 20 hours on a large quote",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 12
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-PS-PM-HR",
+              "quantity": 20
+            }
+          ]
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    }
+  ]
+}

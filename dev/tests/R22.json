@@ -1,0 +1,254 @@
+{
+  "requestId": "R22",
+  "cases": [
+    {
+      "id": "R22-a",
+      "description": "5 servers, no backup",
+      "quote": {
+        "quoteId": "R22-a",
+        "description": "5 servers, no backup",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "quantity": 5
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R22-a",
+        "configurationChanges": [
+          "added KS-INST-SRV x5 to services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "name": "Arcadia R250 1U Rack Server",
+              "quantity": 5.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 24250.0,
+              "systemTotal": 24250.0,
+              "netTotal": 24250.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "name": "Server installation and rack/stack",
+              "quantity": 5.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 3250.0,
+              "systemTotal": 3250.0,
+              "netTotal": 3250.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 24250.0,
+            "net": 24250.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 3250.0,
+            "net": 3250.0
+          }
+        },
+        "quoteListTotal": 27500.0,
+        "quoteNetTotal": 27500.0,
+        "messages": [
+          {
+            "type": "error",
+            "message": "Quotes with 5 or more servers must include Halcyon Cloud Backup."
+          }
+        ],
+        "blocked": true,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddServerInstall",
+          "SyncServerInstallQty",
+          "LargeServerQuoteNeedsBackup"
+        ]
+      }
+    },
+    {
+      "id": "R22-b",
+      "description": "4 servers, no backup",
+      "quote": {
+        "quoteId": "R22-b",
+        "description": "4 servers, no backup",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "quantity": 4
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R22-b",
+        "configurationChanges": [
+          "added KS-INST-SRV x4 to services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "name": "Arcadia R250 1U Rack Server",
+              "quantity": 4.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 19400.0,
+              "systemTotal": 19400.0,
+              "netTotal": 19400.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "name": "Server installation and rack/stack",
+              "quantity": 4.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 2600.0,
+              "systemTotal": 2600.0,
+              "netTotal": 2600.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 19400.0,
+            "net": 19400.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 2600.0,
+            "net": 2600.0
+          }
+        },
+        "quoteListTotal": 22000.0,
+        "quoteNetTotal": 22000.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddServerInstall",
+          "SyncServerInstallQty",
+          "ServersWithoutBackupSmall"
+        ]
+      }
+    },
+    {
+      "id": "R22-c",
+      "description": "5 servers with backup",
+      "quote": {
+        "quoteId": "R22-c",
+        "description": "5 servers with backup",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "quantity": 5
+            }
+          ],
+          "software": [
+            {
+              "code": "HAL-BKP-MO",
+              "quantity": 10
+            }
+          ],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R22-c",
+        "configurationChanges": [
+          "added KS-INST-SRV x5 to services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "name": "Arcadia R250 1U Rack Server",
+              "quantity": 5.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 24250.0,
+              "systemTotal": 24250.0,
+              "netTotal": 24250.0
+            }
+          ],
+          "software": [
+            {
+              "code": "HAL-BKP-MO",
+              "name": "Halcyon Cloud Backup",
+              "quantity": 10.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 400.0,
+              "systemTotal": 400.0,
+              "netTotal": 400.0
+            }
+          ],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "name": "Server installation and rack/stack",
+              "quantity": 5.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 3250.0,
+              "systemTotal": 3250.0,
+              "netTotal": 3250.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 24250.0,
+            "net": 24250.0
+          },
+          "software": {
+            "list": 400.0,
+            "net": 400.0
+          },
+          "services": {
+            "list": 3250.0,
+            "net": 3250.0
+          }
+        },
+        "quoteListTotal": 27900.0,
+        "quoteNetTotal": 27900.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddServerInstall",
+          "SyncServerInstallQty"
+        ]
+      }
+    }
+  ]
+}

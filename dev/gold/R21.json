@@ -1,0 +1,77 @@
+{
+  "requestId": "R21",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "ManagerApprovalDiscount20",
+      "explanation": "Requires Sales Managers approval when the quote's total discount from list is more than 20%.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Approval",
+      "triggerType": "checkApproval",
+      "triggerAction": "",
+      "triggerCondition": "(hardware_cpq_list_subtotal + software_cpq_list_subtotal + services_cpq_list_subtotal) > 0 && (hardware_cpq_net_subtotal + software_cpq_net_subtotal + services_cpq_net_subtotal) < 0.8 * (hardware_cpq_list_subtotal + software_cpq_list_subtotal + services_cpq_list_subtotal)",
+      "triggerParams": {},
+      "triggerOrder": 10,
+      "triggerStop": false,
+      "actionType": "needsApproval",
+      "actionParams": {
+        "reason": "Total discount exceeds 20% of list price",
+        "approver": "Sales Managers"
+      }
+    }
+  ],
+  "replaces": [
+    "ManagerApprovalDiscount"
+  ],
+  "clarifications": [],
+  "explanation": "Requires Sales Managers approval when the quote's total discount from list is more than 20%.",
+  "selfTests": [
+    {
+      "description": "About 18.5% total discount",
+      "quote": {
+        "quoteId": "R21-a",
+        "description": "About 18.5% total discount",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 4,
+              "userDiscount": 20,
+              "userDiscountType": "percent"
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x4 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "About 23% total discount",
+      "quote": {
+        "quoteId": "R21-b",
+        "description": "About 23% total discount",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 4,
+              "userDiscount": 25,
+              "userDiscountType": "percent"
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x4 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.; needs Sales Managers approval",
+      "passed": true
+    }
+  ]
+}

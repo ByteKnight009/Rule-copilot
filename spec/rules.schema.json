@@ -1,0 +1,422 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobileforce.example/rule-copilot/rules.schema.json",
+  "title": "Rule Copilot: rules file",
+  "type": "object",
+  "required": [
+    "quoteTemplate",
+    "productGroups",
+    "approverGroups",
+    "rules"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "quoteTemplate": {
+      "type": "string",
+      "minLength": 1
+    },
+    "productGroups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "label"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_]+$"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "approverGroups": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    }
+  },
+  "$defs": {
+    "product": {
+      "type": "object",
+      "required": [
+        "product",
+        "productCode",
+        "group"
+      ],
+      "properties": {
+        "product": {
+          "type": "string",
+          "minLength": 1
+        },
+        "productCode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantity": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "rule": {
+      "type": "object",
+      "required": [
+        "name",
+        "explanation",
+        "sourceType",
+        "sourceName",
+        "scope",
+        "triggerType",
+        "triggerAction",
+        "triggerCondition",
+        "triggerParams",
+        "triggerOrder",
+        "triggerStop",
+        "actionType",
+        "actionParams"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9]+$"
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 10
+        },
+        "sourceType": {
+          "const": "Quote"
+        },
+        "sourceName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "enum": [
+            "Configuration",
+            "Pricing",
+            "Approval"
+          ]
+        },
+        "triggerType": {
+          "enum": [
+            "pageLoad",
+            "updateProductGroup",
+            "validate",
+            "updatePrice",
+            "checkApproval"
+          ]
+        },
+        "triggerAction": {
+          "const": ""
+        },
+        "triggerCondition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "triggerParams": {
+          "type": "object"
+        },
+        "triggerOrder": {
+          "type": "number"
+        },
+        "triggerStop": {
+          "type": "boolean"
+        },
+        "actionType": {
+          "enum": [
+            "error",
+            "warning",
+            "addProduct",
+            "addDeleteProduct",
+            "deleteProduct",
+            "setQuantity",
+            "restrictProductGroup",
+            "addDiscount",
+            "needsApproval"
+          ]
+        },
+        "actionParams": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "actionType": {
+                "enum": [
+                  "error",
+                  "warning"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "const": "Configuration"
+              },
+              "triggerType": {
+                "const": "validate"
+              },
+              "actionParams": {
+                "type": "object",
+                "required": [
+                  "message"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "actionType": {
+                "enum": [
+                  "addProduct",
+                  "addDeleteProduct"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "const": "Configuration"
+              },
+              "triggerType": {
+                "const": "updateProductGroup"
+              },
+              "actionParams": {
+                "$ref": "#/$defs/product"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "actionType": {
+                "const": "deleteProduct"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "const": "Configuration"
+              },
+              "triggerType": {
+                "const": "updateProductGroup"
+              },
+              "actionParams": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/product"
+                  },
+                  {
+                    "not": {
+                      "required": [
+                        "quantity"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "actionType": {
+                "const": "setQuantity"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "const": "Configuration"
+              },
+              "triggerType": {
+                "const": "updateProductGroup"
+              },
+              "actionParams": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/product"
+                  },
+                  {
+                    "required": [
+                      "quantity"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "actionType": {
+                "const": "restrictProductGroup"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "const": "Configuration"
+              },
+              "triggerType": {
+                "const": "pageLoad"
+              },
+              "actionParams": {
+                "type": "object",
+                "required": [
+                  "category",
+                  "group"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "category": {
+                    "type": "string"
+                  },
+                  "group": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "actionType": {
+                "const": "addDiscount"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "const": "Pricing"
+              },
+              "triggerType": {
+                "const": "updatePrice"
+              },
+              "triggerParams": {
+                "type": "object",
+                "required": [
+                  "stage"
+                ],
+                "properties": {
+                  "stage": {
+                    "const": "lineItemSubtotal"
+                  }
+                }
+              },
+              "actionParams": {
+                "type": "object",
+                "required": [
+                  "label",
+                  "disUnit",
+                  "disMethod",
+                  "disValue"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "disUnit": {
+                    "enum": [
+                      "percent",
+                      "amount"
+                    ]
+                  },
+                  "disMethod": {
+                    "const": "fixed"
+                  },
+                  "disValue": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "actionType": {
+                "const": "needsApproval"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "const": "Approval"
+              },
+              "triggerType": {
+                "const": "checkApproval"
+              },
+              "actionParams": {
+                "type": "object",
+                "required": [
+                  "reason",
+                  "approver"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "approver": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

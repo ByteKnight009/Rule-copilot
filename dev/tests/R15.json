@@ -1,0 +1,130 @@
+{
+  "requestId": "R15",
+  "cases": [
+    {
+      "id": "R15-a",
+      "description": "501 users",
+      "quote": {
+        "quoteId": "R15-a",
+        "description": "501 users",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-MSH-1Y",
+              "quantity": 501
+            }
+          ],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R15-a",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-MSH-1Y",
+              "name": "Halcyon Mail Shield",
+              "quantity": 501.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 12618.0,
+              "systemTotal": 12618.0,
+              "netTotal": 12618.0
+            }
+          ],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "software": {
+            "list": 12618.0,
+            "net": 12618.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 12618.0,
+        "quoteNetTotal": 12618.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [
+          {
+            "approver": "VP Sales",
+            "reason": "Mail Shield over 500 users"
+          }
+        ],
+        "rulesFired": [
+          "LargeMailShieldApproval"
+        ]
+      }
+    },
+    {
+      "id": "R15-b",
+      "description": "500 users",
+      "quote": {
+        "quoteId": "R15-b",
+        "description": "500 users",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-MSH-1Y",
+              "quantity": 500
+            }
+          ],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R15-b",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-MSH-1Y",
+              "name": "Halcyon Mail Shield",
+              "quantity": 500.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 12600.0,
+              "systemTotal": 12600.0,
+              "netTotal": 12600.0
+            }
+          ],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "software": {
+            "list": 12600.0,
+            "net": 12600.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 12600.0,
+        "quoteNetTotal": 12600.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": []
+      }
+    }
+  ]
+}

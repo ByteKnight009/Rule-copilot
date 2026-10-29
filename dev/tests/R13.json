@@ -1,0 +1,272 @@
+{
+  "requestId": "R13",
+  "cases": [
+    {
+      "id": "R13-a",
+      "description": "Nine large servers",
+      "quote": {
+        "quoteId": "R13-a",
+        "description": "Nine large servers",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R650-B",
+              "quantity": 9
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R13-a",
+        "configurationChanges": [
+          "added KS-INST-SRV x9 to services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-R650-B",
+              "name": "Arcadia R650 2U High-Density Server",
+              "quantity": 9.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 111600.0,
+              "systemTotal": 111600.0,
+              "netTotal": 111600.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "name": "Server installation and rack/stack",
+              "quantity": 9.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 5850.0,
+              "systemTotal": 5850.0,
+              "netTotal": 5850.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 111600.0,
+            "net": 111600.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 5850.0,
+            "net": 5850.0
+          }
+        },
+        "quoteListTotal": 117450.0,
+        "quoteNetTotal": 117450.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [
+          {
+            "approver": "VP Sales",
+            "reason": "Hardware over $100,000 after discounts"
+          }
+        ],
+        "rulesFired": [
+          "AddServerInstall",
+          "SyncServerInstallQty",
+          "LargeHardwareVpApproval",
+          "ServersWithoutBackup"
+        ]
+      }
+    },
+    {
+      "id": "R13-b",
+      "description": "Nine large servers at 15% off",
+      "quote": {
+        "quoteId": "R13-b",
+        "description": "Nine large servers at 15% off",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R650-B",
+              "quantity": 9,
+              "userDiscount": 15,
+              "userDiscountType": "percent"
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R13-b",
+        "configurationChanges": [
+          "added KS-INST-SRV x9 to services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-R650-B",
+              "name": "Arcadia R650 2U High-Density Server",
+              "quantity": 9.0,
+              "userDiscountPct": 15.0,
+              "listTotal": 111600.0,
+              "systemTotal": 111600.0,
+              "netTotal": 94860.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "name": "Server installation and rack/stack",
+              "quantity": 9.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 5850.0,
+              "systemTotal": 5850.0,
+              "netTotal": 5850.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 111600.0,
+            "net": 94860.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 5850.0,
+            "net": 5850.0
+          }
+        },
+        "quoteListTotal": 117450.0,
+        "quoteNetTotal": 100710.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddServerInstall",
+          "SyncServerInstallQty",
+          "ServersWithoutBackup"
+        ]
+      }
+    },
+    {
+      "id": "R13-c",
+      "description": "Servers and storage",
+      "quote": {
+        "quoteId": "R13-c",
+        "description": "Servers and storage",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R650-B",
+              "quantity": 8
+            },
+            {
+              "code": "ARC-S200",
+              "quantity": 1
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R13-c",
+        "configurationChanges": [
+          "added KS-INST-SRV x8 to services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-R650-B",
+              "name": "Arcadia R650 2U High-Density Server",
+              "quantity": 8.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 99200.0,
+              "systemTotal": 99200.0,
+              "netTotal": 99200.0
+            },
+            {
+              "code": "ARC-S200",
+              "name": "Arcadia S200 Unified Storage Array",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 18500.0,
+              "systemTotal": 18500.0,
+              "netTotal": 18500.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "name": "Server installation and rack/stack",
+              "quantity": 8.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 5200.0,
+              "systemTotal": 5200.0,
+              "netTotal": 5200.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 117700.0,
+            "net": 117700.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 5200.0,
+            "net": 5200.0
+          }
+        },
+        "quoteListTotal": 122900.0,
+        "quoteNetTotal": 122900.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [
+          {
+            "approver": "VP Sales",
+            "reason": "Hardware over $100,000 after discounts"
+          }
+        ],
+        "rulesFired": [
+          "AddServerInstall",
+          "SyncServerInstallQty",
+          "LargeHardwareVpApproval",
+          "ServersWithoutBackup"
+        ]
+      }
+    }
+  ]
+}

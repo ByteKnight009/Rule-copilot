@@ -1,0 +1,287 @@
+{
+  "requestId": "R04",
+  "cases": [
+    {
+      "id": "R04-a",
+      "description": "6 drives",
+      "quote": {
+        "quoteId": "R04-a",
+        "description": "6 drives",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-S200",
+              "quantity": 1
+            },
+            {
+              "code": "ARC-HDD-12T",
+              "quantity": 6
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R04-a",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-S200",
+              "name": "Arcadia S200 Unified Storage Array",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 18500.0,
+              "systemTotal": 18500.0,
+              "netTotal": 18500.0
+            },
+            {
+              "code": "ARC-HDD-12T",
+              "name": "Arcadia 12TB NL-SAS 7.2K HDD for S200",
+              "quantity": 6.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 2040.0,
+              "systemTotal": 2040.0,
+              "netTotal": 2040.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 20540.0,
+            "net": 20540.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 20540.0,
+        "quoteNetTotal": 20540.0,
+        "messages": [
+          {
+            "type": "error",
+            "message": "12TB S200 drives must be ordered in multiples of 4."
+          }
+        ],
+        "blocked": true,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "DrivesInFours"
+        ]
+      }
+    },
+    {
+      "id": "R04-b",
+      "description": "8 drives",
+      "quote": {
+        "quoteId": "R04-b",
+        "description": "8 drives",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-S200",
+              "quantity": 1
+            },
+            {
+              "code": "ARC-HDD-12T",
+              "quantity": 8
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R04-b",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-S200",
+              "name": "Arcadia S200 Unified Storage Array",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 18500.0,
+              "systemTotal": 18500.0,
+              "netTotal": 18500.0
+            },
+            {
+              "code": "ARC-HDD-12T",
+              "name": "Arcadia 12TB NL-SAS 7.2K HDD for S200",
+              "quantity": 8.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 2720.0,
+              "systemTotal": 2720.0,
+              "netTotal": 2720.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 21220.0,
+            "net": 21220.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 21220.0,
+        "quoteNetTotal": 21220.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": []
+      }
+    },
+    {
+      "id": "R04-c",
+      "description": "4 drives",
+      "quote": {
+        "quoteId": "R04-c",
+        "description": "4 drives",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-S200",
+              "quantity": 1
+            },
+            {
+              "code": "ARC-HDD-12T",
+              "quantity": 4
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R04-c",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-S200",
+              "name": "Arcadia S200 Unified Storage Array",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 18500.0,
+              "systemTotal": 18500.0,
+              "netTotal": 18500.0
+            },
+            {
+              "code": "ARC-HDD-12T",
+              "name": "Arcadia 12TB NL-SAS 7.2K HDD for S200",
+              "quantity": 4.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 1360.0,
+              "systemTotal": 1360.0,
+              "netTotal": 1360.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 19860.0,
+            "net": 19860.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 19860.0,
+        "quoteNetTotal": 19860.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": []
+      }
+    },
+    {
+      "id": "R04-d",
+      "description": "Array with no drives",
+      "quote": {
+        "quoteId": "R04-d",
+        "description": "Array with no drives",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-S200",
+              "quantity": 1
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R04-d",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-S200",
+              "name": "Arcadia S200 Unified Storage Array",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 18500.0,
+              "systemTotal": 18500.0,
+              "netTotal": 18500.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 18500.0,
+            "net": 18500.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 18500.0,
+        "quoteNetTotal": 18500.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": []
+      }
+    }
+  ]
+}

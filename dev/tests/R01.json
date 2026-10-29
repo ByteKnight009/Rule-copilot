@@ -1,0 +1,215 @@
+{
+  "requestId": "R01",
+  "cases": [
+    {
+      "id": "R01-a",
+      "description": "Shelves and drives, no array",
+      "quote": {
+        "quoteId": "R01-a",
+        "description": "Shelves and drives, no array",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-S200-EXP",
+              "quantity": 2
+            },
+            {
+              "code": "ARC-HDD-12T",
+              "quantity": 24
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R01-a",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-S200-EXP",
+              "name": "Arcadia S200 Expansion Shelf",
+              "quantity": 2.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 12400.0,
+              "systemTotal": 12400.0,
+              "netTotal": 12400.0
+            },
+            {
+              "code": "ARC-HDD-12T",
+              "name": "Arcadia 12TB NL-SAS 7.2K HDD for S200",
+              "quantity": 24.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 8160.0,
+              "systemTotal": 8160.0,
+              "netTotal": 8160.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 20560.0,
+            "net": 20560.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 20560.0,
+        "quoteNetTotal": 20560.0,
+        "messages": [
+          {
+            "type": "error",
+            "message": "S200 expansion shelves need an Arcadia S200 storage array on the same quote."
+          }
+        ],
+        "blocked": true,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "ShelfNeedsArray"
+        ]
+      }
+    },
+    {
+      "id": "R01-b",
+      "description": "Array with two shelves",
+      "quote": {
+        "quoteId": "R01-b",
+        "description": "Array with two shelves",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-S200",
+              "quantity": 1
+            },
+            {
+              "code": "ARC-S200-EXP",
+              "quantity": 2
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R01-b",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-S200",
+              "name": "Arcadia S200 Unified Storage Array",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 18500.0,
+              "systemTotal": 18500.0,
+              "netTotal": 18500.0
+            },
+            {
+              "code": "ARC-S200-EXP",
+              "name": "Arcadia S200 Expansion Shelf",
+              "quantity": 2.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 12400.0,
+              "systemTotal": 12400.0,
+              "netTotal": 12400.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 30900.0,
+            "net": 30900.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 30900.0,
+        "quoteNetTotal": 30900.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": []
+      }
+    },
+    {
+      "id": "R01-c",
+      "description": "Array only",
+      "quote": {
+        "quoteId": "R01-c",
+        "description": "Array only",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-S200",
+              "quantity": 1
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R01-c",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-S200",
+              "name": "Arcadia S200 Unified Storage Array",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 18500.0,
+              "systemTotal": 18500.0,
+              "netTotal": 18500.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 18500.0,
+            "net": 18500.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 18500.0,
+        "quoteNetTotal": 18500.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": []
+      }
+    }
+  ]
+}

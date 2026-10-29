@@ -1,0 +1,314 @@
+{
+  "requestId": "R07",
+  "cases": [
+    {
+      "id": "R07-a",
+      "description": "Three firewalls of two models",
+      "quote": {
+        "quoteId": "R07-a",
+        "description": "Three firewalls of two models",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-FW200",
+              "quantity": 2
+            },
+            {
+              "code": "BLN-FW800",
+              "quantity": 1
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R07-a",
+        "configurationChanges": [
+          "added BLN-FW-TP1Y x3 to software"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "BLN-FW200",
+              "name": "Brightline FW200 Firewall",
+              "quantity": 2.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 6500.0,
+              "systemTotal": 6500.0,
+              "netTotal": 6500.0
+            },
+            {
+              "code": "BLN-FW800",
+              "name": "Brightline FW800 Firewall",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 11800.0,
+              "systemTotal": 11800.0,
+              "netTotal": 11800.0
+            }
+          ],
+          "software": [
+            {
+              "code": "BLN-FW-TP1Y",
+              "name": "Brightline Threat Protection Subscription",
+              "quantity": 3.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 2670.0,
+              "systemTotal": 2670.0,
+              "netTotal": 2670.0
+            }
+          ],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 18300.0,
+            "net": 18300.0
+          },
+          "software": {
+            "list": 2670.0,
+            "net": 2670.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 20970.0,
+        "quoteNetTotal": 20970.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddThreatProtection",
+          "SyncThreatProtectionQty"
+        ]
+      }
+    },
+    {
+      "id": "R07-b",
+      "description": "One firewall, subscription already present",
+      "quote": {
+        "quoteId": "R07-b",
+        "description": "One firewall, subscription already present",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-FW200",
+              "quantity": 1
+            }
+          ],
+          "software": [
+            {
+              "code": "BLN-FW-TP1Y",
+              "quantity": 1
+            }
+          ],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R07-b",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [
+            {
+              "code": "BLN-FW200",
+              "name": "Brightline FW200 Firewall",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 3250.0,
+              "systemTotal": 3250.0,
+              "netTotal": 3250.0
+            }
+          ],
+          "software": [
+            {
+              "code": "BLN-FW-TP1Y",
+              "name": "Brightline Threat Protection Subscription",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 890.0,
+              "systemTotal": 890.0,
+              "netTotal": 890.0
+            }
+          ],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 3250.0,
+            "net": 3250.0
+          },
+          "software": {
+            "list": 890.0,
+            "net": 890.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 4140.0,
+        "quoteNetTotal": 4140.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddThreatProtection",
+          "SyncThreatProtectionQty"
+        ]
+      }
+    },
+    {
+      "id": "R07-c",
+      "description": "Two firewalls, five subscriptions",
+      "quote": {
+        "quoteId": "R07-c",
+        "description": "Two firewalls, five subscriptions",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-FW200",
+              "quantity": 2
+            }
+          ],
+          "software": [
+            {
+              "code": "BLN-FW-TP1Y",
+              "quantity": 5
+            }
+          ],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R07-c",
+        "configurationChanges": [
+          "set BLN-FW-TP1Y quantity 5 -> 2"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "BLN-FW200",
+              "name": "Brightline FW200 Firewall",
+              "quantity": 2.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 6500.0,
+              "systemTotal": 6500.0,
+              "netTotal": 6500.0
+            }
+          ],
+          "software": [
+            {
+              "code": "BLN-FW-TP1Y",
+              "name": "Brightline Threat Protection Subscription",
+              "quantity": 2.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 1780.0,
+              "systemTotal": 1780.0,
+              "netTotal": 1780.0
+            }
+          ],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 6500.0,
+            "net": 6500.0
+          },
+          "software": {
+            "list": 1780.0,
+            "net": 1780.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 8280.0,
+        "quoteNetTotal": 8280.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddThreatProtection",
+          "SyncThreatProtectionQty"
+        ]
+      }
+    },
+    {
+      "id": "R07-d",
+      "description": "Subscriptions with no firewalls",
+      "quote": {
+        "quoteId": "R07-d",
+        "description": "Subscriptions with no firewalls",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-SW24-G2",
+              "quantity": 1
+            }
+          ],
+          "software": [
+            {
+              "code": "BLN-FW-TP1Y",
+              "quantity": 2
+            }
+          ],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R07-d",
+        "configurationChanges": [
+          "removed BLN-FW-TP1Y from software"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "BLN-SW24-G2",
+              "name": "Brightline S24 Gen2 Switch",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 1690.0,
+              "systemTotal": 1690.0,
+              "netTotal": 1690.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 1690.0,
+            "net": 1690.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 1690.0,
+        "quoteNetTotal": 1690.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": []
+      }
+    }
+  ]
+}

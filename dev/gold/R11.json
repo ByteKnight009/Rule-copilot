@@ -1,0 +1,108 @@
+{
+  "requestId": "R11",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "TransceiverVolumeDiscount",
+      "explanation": "Takes 5% off each transceiver line when the quote has 50 or more transceivers.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Pricing",
+      "triggerType": "updatePrice",
+      "triggerAction": "",
+      "triggerCondition": "PROD_IN_CAT(cpq_code, 'Hardware/Accessories/Transceivers') && CAT_QTY('Hardware/Accessories/Transceivers', 'hardware') >= 50",
+      "triggerParams": {
+        "stage": "lineItemSubtotal"
+      },
+      "triggerOrder": 10,
+      "triggerStop": false,
+      "actionType": "addDiscount",
+      "actionParams": {
+        "label": "Transceiver volume discount",
+        "disUnit": "percent",
+        "disMethod": "fixed",
+        "disValue": 5
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Takes 5% off each transceiver line when the quote has 50 or more transceivers.",
+  "selfTests": [
+    {
+      "description": "Exactly 50 transceivers of two types",
+      "quote": {
+        "quoteId": "R11-a",
+        "description": "Exactly 50 transceivers of two types",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-SFP28-25SR",
+              "quantity": 30
+            },
+            {
+              "code": "BLN-QSFP-100SR",
+              "quantity": 20
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "pricing rule adjusts BLN-SFP28-25SR from 3870.00 to 3676.50; pricing rule adjusts BLN-QSFP-100SR from 7780.00 to 7391.00",
+      "passed": true
+    },
+    {
+      "description": "49 transceivers",
+      "quote": {
+        "quoteId": "R11-b",
+        "description": "49 transceivers",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-SFP28-25SR",
+              "quantity": 30
+            },
+            {
+              "code": "BLN-QSFP-100SR",
+              "quantity": 19
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    },
+    {
+      "description": "60 transceivers plus DAC cables (not transceivers)",
+      "quote": {
+        "quoteId": "R11-c",
+        "description": "60 transceivers plus DAC cables (not transceivers)",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-SFP-10SR",
+              "quantity": 60
+            },
+            {
+              "code": "BLN-DAC-25G-3M",
+              "quantity": 10
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "pricing rule adjusts BLN-SFP-10SR from 4320.00 to 4104.00",
+      "passed": true
+    }
+  ]
+}

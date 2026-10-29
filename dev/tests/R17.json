@@ -1,0 +1,274 @@
+{
+  "requestId": "R17",
+  "cases": [
+    {
+      "id": "R17-a",
+      "description": "Hardware list $86,800",
+      "quote": {
+        "quoteId": "R17-a",
+        "description": "Hardware list $86,800",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R650-B",
+              "quantity": 7
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R17-a",
+        "configurationChanges": [
+          "added KS-INST-SRV x7 to services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-R650-B",
+              "name": "Arcadia R650 2U High-Density Server",
+              "quantity": 7.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 86800.0,
+              "systemTotal": 86800.0,
+              "netTotal": 86800.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "name": "Server installation and rack/stack",
+              "quantity": 7.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 4550.0,
+              "systemTotal": 4095.0,
+              "netTotal": 4095.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 86800.0,
+            "net": 86800.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 4550.0,
+            "net": 4095.0
+          }
+        },
+        "quoteListTotal": 91350.0,
+        "quoteNetTotal": 90895.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddServerInstall",
+          "SyncServerInstallQty",
+          "ServicesDiscountLargeHardware",
+          "ServersWithoutBackup"
+        ]
+      }
+    },
+    {
+      "id": "R17-b",
+      "description": "Hardware list $74,400",
+      "quote": {
+        "quoteId": "R17-b",
+        "description": "Hardware list $74,400",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R650-B",
+              "quantity": 6
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R17-b",
+        "configurationChanges": [
+          "added KS-INST-SRV x6 to services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-R650-B",
+              "name": "Arcadia R650 2U High-Density Server",
+              "quantity": 6.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 74400.0,
+              "systemTotal": 74400.0,
+              "netTotal": 74400.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "name": "Server installation and rack/stack",
+              "quantity": 6.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 3900.0,
+              "systemTotal": 3900.0,
+              "netTotal": 3900.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 74400.0,
+            "net": 74400.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 3900.0,
+            "net": 3900.0
+          }
+        },
+        "quoteListTotal": 78300.0,
+        "quoteNetTotal": 78300.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddServerInstall",
+          "SyncServerInstallQty",
+          "ServersWithoutBackup"
+        ]
+      }
+    },
+    {
+      "id": "R17-c",
+      "description": "Hardware list $79,250 with a workshop",
+      "quote": {
+        "quoteId": "R17-c",
+        "description": "Hardware list $79,250 with a workshop",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R650-B",
+              "quantity": 6
+            },
+            {
+              "code": "ARC-R250-B",
+              "quantity": 1
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-PS-WORKSHOP",
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "expected": {
+        "quoteId": "R17-c",
+        "configurationChanges": [
+          "added KS-INST-SRV x7 to services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-R650-B",
+              "name": "Arcadia R650 2U High-Density Server",
+              "quantity": 6.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 74400.0,
+              "systemTotal": 74400.0,
+              "netTotal": 74400.0
+            },
+            {
+              "code": "ARC-R250-B",
+              "name": "Arcadia R250 1U Rack Server",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 4850.0,
+              "systemTotal": 4850.0,
+              "netTotal": 4850.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-PS-WORKSHOP",
+              "name": "Network design workshop",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 3500.0,
+              "systemTotal": 3150.0,
+              "netTotal": 3150.0
+            },
+            {
+              "code": "KS-INST-SRV",
+              "name": "Server installation and rack/stack",
+              "quantity": 7.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 4550.0,
+              "systemTotal": 4095.0,
+              "netTotal": 4095.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 79250.0,
+            "net": 79250.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 8050.0,
+            "net": 7245.0
+          }
+        },
+        "quoteListTotal": 87300.0,
+        "quoteNetTotal": 86495.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddServerInstall",
+          "SyncServerInstallQty",
+          "ServicesDiscountLargeHardware",
+          "ServersWithoutBackup"
+        ]
+      }
+    }
+  ]
+}

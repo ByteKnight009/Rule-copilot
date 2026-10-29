@@ -1,0 +1,299 @@
+{
+  "requestId": "R08",
+  "cases": [
+    {
+      "id": "R08-a",
+      "description": "Secure Endpoint only",
+      "quote": {
+        "quoteId": "R08-a",
+        "description": "Secure Endpoint only",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "quantity": 120
+            }
+          ],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R08-a",
+        "configurationChanges": [
+          "added HAL-SUP-STD x120 to software"
+        ],
+        "lines": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "name": "Halcyon Secure Endpoint",
+              "quantity": 120.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 5040.0,
+              "systemTotal": 5040.0,
+              "netTotal": 5040.0
+            },
+            {
+              "code": "HAL-SUP-STD",
+              "name": "Halcyon Standard Support",
+              "quantity": 120.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 720.0,
+              "systemTotal": 720.0,
+              "netTotal": 720.0
+            }
+          ],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "software": {
+            "list": 5760.0,
+            "net": 5760.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 5760.0,
+        "quoteNetTotal": 5760.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddStandardSupport",
+          "SyncStandardSupportQty"
+        ]
+      }
+    },
+    {
+      "id": "R08-b",
+      "description": "Secure Endpoint with Premier Support",
+      "quote": {
+        "quoteId": "R08-b",
+        "description": "Secure Endpoint with Premier Support",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "quantity": 120
+            },
+            {
+              "code": "HAL-SUP-PREM",
+              "quantity": 120
+            }
+          ],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R08-b",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "name": "Halcyon Secure Endpoint",
+              "quantity": 120.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 5040.0,
+              "systemTotal": 5040.0,
+              "netTotal": 5040.0
+            },
+            {
+              "code": "HAL-SUP-PREM",
+              "name": "Halcyon Premier Support",
+              "quantity": 120.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 1440.0,
+              "systemTotal": 1440.0,
+              "netTotal": 1440.0
+            }
+          ],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "software": {
+            "list": 6480.0,
+            "net": 6480.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 6480.0,
+        "quoteNetTotal": 6480.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": []
+      }
+    },
+    {
+      "id": "R08-c",
+      "description": "Standard Support at the wrong seat count",
+      "quote": {
+        "quoteId": "R08-c",
+        "description": "Standard Support at the wrong seat count",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "quantity": 300
+            },
+            {
+              "code": "HAL-SUP-STD",
+              "quantity": 50
+            }
+          ],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R08-c",
+        "configurationChanges": [
+          "set HAL-SUP-STD quantity 50 -> 300"
+        ],
+        "lines": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "name": "Halcyon Secure Endpoint",
+              "quantity": 300.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 10800.0,
+              "systemTotal": 10800.0,
+              "netTotal": 10800.0
+            },
+            {
+              "code": "HAL-SUP-STD",
+              "name": "Halcyon Standard Support",
+              "quantity": 300.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 1800.0,
+              "systemTotal": 1800.0,
+              "netTotal": 1800.0
+            }
+          ],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "software": {
+            "list": 12600.0,
+            "net": 12600.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 12600.0,
+        "quoteNetTotal": 12600.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddStandardSupport",
+          "SyncStandardSupportQty"
+        ]
+      }
+    },
+    {
+      "id": "R08-d",
+      "description": "Standard Support for Endpoint Lite users (no Secure Endpoint)",
+      "quote": {
+        "quoteId": "R08-d",
+        "description": "Standard Support for Endpoint Lite users (no Secure Endpoint)",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-EPL-1Y",
+              "quantity": 40
+            },
+            {
+              "code": "HAL-SUP-STD",
+              "quantity": 40
+            }
+          ],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R08-d",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-EPL-1Y",
+              "name": "Halcyon Endpoint Lite",
+              "quantity": 40.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 960.0,
+              "systemTotal": 960.0,
+              "netTotal": 960.0
+            },
+            {
+              "code": "HAL-SUP-STD",
+              "name": "Halcyon Standard Support",
+              "quantity": 40.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 240.0,
+              "systemTotal": 240.0,
+              "netTotal": 240.0
+            }
+          ],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "software": {
+            "list": 1200.0,
+            "net": 1200.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 1200.0,
+        "quoteNetTotal": 1200.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": []
+      }
+    }
+  ]
+}

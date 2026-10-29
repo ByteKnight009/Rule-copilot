@@ -1,0 +1,128 @@
+{
+  "requestId": "R05",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "MemoryPerServerLimit",
+      "explanation": "Warns when memory modules exceed 16 for each server on the quote, including memory with no servers.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "validate",
+      "triggerAction": "",
+      "triggerCondition": "PROD_QTY('ARC-MEM-32G', 'hardware') > 16 * CAT_QTY('Hardware/Servers', 'hardware')",
+      "triggerParams": {},
+      "triggerOrder": 100,
+      "triggerStop": false,
+      "actionType": "warning",
+      "actionParams": {
+        "message": "This quote has more than 16 memory modules per server. Check the server configuration."
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Warns when memory modules exceed 16 for each server on the quote, including memory with no servers.",
+  "selfTests": [
+    {
+      "description": "One server, 16 modules (boundary)",
+      "quote": {
+        "quoteId": "R05-a",
+        "description": "One server, 16 modules (boundary)",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 1
+            },
+            {
+              "code": "ARC-MEM-32G",
+              "quantity": 16
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x1 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "One server, 17 modules",
+      "quote": {
+        "quoteId": "R05-b",
+        "description": "One server, 17 modules",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 1
+            },
+            {
+              "code": "ARC-MEM-32G",
+              "quantity": 17
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x1 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.; warning: This quote has more than 16 memory modules per server. Check the server configuration.",
+      "passed": true
+    },
+    {
+      "description": "Rack and tower server, 20 modules",
+      "quote": {
+        "quoteId": "R05-c",
+        "description": "Rack and tower server, 20 modules",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "quantity": 1
+            },
+            {
+              "code": "ARC-T150-B",
+              "quantity": 1
+            },
+            {
+              "code": "ARC-MEM-32G",
+              "quantity": 20
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x2 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "Memory with no servers",
+      "quote": {
+        "quoteId": "R05-d",
+        "description": "Memory with no servers",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-MEM-32G",
+              "quantity": 4
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "warning: This quote has more than 16 memory modules per server. Check the server configuration.",
+      "passed": true
+    }
+  ]
+}

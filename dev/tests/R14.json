@@ -1,0 +1,166 @@
+{
+  "requestId": "R14",
+  "cases": [
+    {
+      "id": "R14-a",
+      "description": "10 servers",
+      "quote": {
+        "quoteId": "R14-a",
+        "description": "10 servers",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "quantity": 10
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R14-a",
+        "configurationChanges": [
+          "added KS-INST-SRV x10 to services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "name": "Arcadia R250 1U Rack Server",
+              "quantity": 10.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 48500.0,
+              "systemTotal": 48500.0,
+              "netTotal": 48500.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "name": "Server installation and rack/stack",
+              "quantity": 10.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 6500.0,
+              "systemTotal": 6000.0,
+              "netTotal": 6000.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 48500.0,
+            "net": 48500.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 6500.0,
+            "net": 6000.0
+          }
+        },
+        "quoteListTotal": 55000.0,
+        "quoteNetTotal": 54500.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddServerInstall",
+          "SyncServerInstallQty",
+          "ServerInstallVolumeCredit",
+          "ServersWithoutBackup"
+        ]
+      }
+    },
+    {
+      "id": "R14-b",
+      "description": "9 servers",
+      "quote": {
+        "quoteId": "R14-b",
+        "description": "9 servers",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "quantity": 9
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R14-b",
+        "configurationChanges": [
+          "added KS-INST-SRV x9 to services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "name": "Arcadia R250 1U Rack Server",
+              "quantity": 9.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 43650.0,
+              "systemTotal": 43650.0,
+              "netTotal": 43650.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "name": "Server installation and rack/stack",
+              "quantity": 9.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 5850.0,
+              "systemTotal": 5850.0,
+              "netTotal": 5850.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 43650.0,
+            "net": 43650.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 5850.0,
+            "net": 5850.0
+          }
+        },
+        "quoteListTotal": 49500.0,
+        "quoteNetTotal": 49500.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddServerInstall",
+          "SyncServerInstallQty",
+          "ServersWithoutBackup"
+        ]
+      }
+    }
+  ]
+}

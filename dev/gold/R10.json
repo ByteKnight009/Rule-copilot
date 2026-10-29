@@ -1,0 +1,76 @@
+{
+  "requestId": "R10",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "RemoveLiteWithSecureEndpoint",
+      "explanation": "Removes Endpoint Lite when Secure Endpoint is on the same quote.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "updateProductGroup",
+      "triggerAction": "",
+      "triggerCondition": "HAS_PROD('HAL-SEP-1Y', 'software') && HAS_PROD('HAL-EPL-1Y', 'software')",
+      "triggerParams": {},
+      "triggerOrder": 40,
+      "triggerStop": false,
+      "actionType": "deleteProduct",
+      "actionParams": {
+        "product": "Halcyon Endpoint Lite",
+        "productCode": "HAL-EPL-1Y",
+        "group": "software"
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Removes Endpoint Lite when Secure Endpoint is on the same quote.",
+  "selfTests": [
+    {
+      "description": "Both editions",
+      "quote": {
+        "quoteId": "R10-a",
+        "description": "Both editions",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "quantity": 50
+            },
+            {
+              "code": "HAL-EPL-1Y",
+              "quantity": 20
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "removed HAL-EPL-1Y from software",
+      "passed": true
+    },
+    {
+      "description": "Endpoint Lite only",
+      "quote": {
+        "quoteId": "R10-b",
+        "description": "Endpoint Lite only",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-EPL-1Y",
+              "quantity": 20
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    }
+  ]
+}

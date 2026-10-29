@@ -1,0 +1,99 @@
+{
+  "requestId": "R01",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "ShelfNeedsArray",
+      "explanation": "Blocks quotes with expansion shelves but no S200 array.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "validate",
+      "triggerAction": "",
+      "triggerCondition": "PROD_QTY('ARC-S200-EXP', 'hardware') > 0 && PROD_QTY('ARC-S200', 'hardware') == 0",
+      "triggerParams": {},
+      "triggerOrder": 100,
+      "triggerStop": false,
+      "actionType": "error",
+      "actionParams": {
+        "message": "S200 expansion shelves need an Arcadia S200 storage array on the same quote."
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Blocks quotes with expansion shelves but no S200 array.",
+  "selfTests": [
+    {
+      "description": "Shelves and drives, no array",
+      "quote": {
+        "quoteId": "R01-a",
+        "description": "Shelves and drives, no array",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-S200-EXP",
+              "quantity": 2
+            },
+            {
+              "code": "ARC-HDD-12T",
+              "quantity": 24
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "error: S200 expansion shelves need an Arcadia S200 storage array on the same quote.",
+      "passed": true
+    },
+    {
+      "description": "Array with two shelves",
+      "quote": {
+        "quoteId": "R01-b",
+        "description": "Array with two shelves",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-S200",
+              "quantity": 1
+            },
+            {
+              "code": "ARC-S200-EXP",
+              "quantity": 2
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    },
+    {
+      "description": "Array only",
+      "quote": {
+        "quoteId": "R01-c",
+        "description": "Array only",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-S200",
+              "quantity": 1
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    }
+  ]
+}

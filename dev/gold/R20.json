@@ -1,0 +1,9 @@
+{
+  "requestId": "R20",
+  "outcome": "unsupported",
+  "rules": [],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "The quote has no throughput field for rules to read, and rules can't choose products by comparing their prices.",
+  "selfTests": []
+}

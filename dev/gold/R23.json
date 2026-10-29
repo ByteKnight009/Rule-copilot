@@ -1,0 +1,126 @@
+{
+  "requestId": "R23",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "AddRackServerInstall",
+      "explanation": "Adds Server installation and rack/stack at one per rack server, and removes it when no longer needed.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "updateProductGroup",
+      "triggerAction": "",
+      "triggerCondition": "(PROD_QTY('ARC-R250-B', 'hardware') + PROD_QTY('ARC-R450-B', 'hardware') + PROD_QTY('ARC-R650-B', 'hardware')) > 0",
+      "triggerParams": {},
+      "triggerOrder": 10,
+      "triggerStop": false,
+      "actionType": "addDeleteProduct",
+      "actionParams": {
+        "product": "Server installation and rack/stack",
+        "productCode": "KS-INST-SRV",
+        "group": "services",
+        "quantity": "=(PROD_QTY('ARC-R250-B', 'hardware') + PROD_QTY('ARC-R450-B', 'hardware') + PROD_QTY('ARC-R650-B', 'hardware'))"
+      }
+    },
+    {
+      "name": "SyncRackServerInstallQty",
+      "explanation": "Keeps the Server installation and rack/stack quantity in step at one per rack server.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "updateProductGroup",
+      "triggerAction": "",
+      "triggerCondition": "(PROD_QTY('ARC-R250-B', 'hardware') + PROD_QTY('ARC-R450-B', 'hardware') + PROD_QTY('ARC-R650-B', 'hardware')) > 0",
+      "triggerParams": {},
+      "triggerOrder": 15,
+      "triggerStop": false,
+      "actionType": "setQuantity",
+      "actionParams": {
+        "product": "Server installation and rack/stack",
+        "productCode": "KS-INST-SRV",
+        "group": "services",
+        "quantity": "=(PROD_QTY('ARC-R250-B', 'hardware') + PROD_QTY('ARC-R450-B', 'hardware') + PROD_QTY('ARC-R650-B', 'hardware'))"
+      }
+    }
+  ],
+  "replaces": [
+    "AddServerInstall",
+    "SyncServerInstallQty"
+  ],
+  "clarifications": [],
+  "explanation": "Adds Server installation and rack/stack at one per rack server, and removes it when no longer needed. Keeps the Server installation and rack/stack quantity in step at one per rack server.",
+  "selfTests": [
+    {
+      "description": "Tower servers only",
+      "quote": {
+        "quoteId": "R23-a",
+        "description": "Tower servers only",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-T150-B",
+              "quantity": 2
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "Rack and tower servers",
+      "quote": {
+        "quoteId": "R23-b",
+        "description": "Rack and tower servers",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "quantity": 2
+            },
+            {
+              "code": "ARC-T150-B",
+              "quantity": 2
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x2 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "Installation left on a tower-only quote",
+      "quote": {
+        "quoteId": "R23-c",
+        "description": "Installation left on a tower-only quote",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-T150-B",
+              "quantity": 3
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "quantity": 3
+            }
+          ]
+        }
+      },
+      "expectation": "removed KS-INST-SRV from services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    }
+  ]
+}

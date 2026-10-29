@@ -1,0 +1,325 @@
+{
+  "requestId": "R16",
+  "cases": [
+    {
+      "id": "R16-a",
+      "description": "10 network devices",
+      "quote": {
+        "quoteId": "R16-a",
+        "description": "10 network devices",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 6
+            },
+            {
+              "code": "BLN-SW24-G2",
+              "quantity": 4
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R16-a",
+        "configurationChanges": [
+          "added KS-PS-PM-HR x8 to services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "name": "Brightline AP7 Access Point",
+              "quantity": 6.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 5370.0,
+              "systemTotal": 5370.0,
+              "netTotal": 5370.0
+            },
+            {
+              "code": "BLN-SW24-G2",
+              "name": "Brightline S24 Gen2 Switch",
+              "quantity": 4.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 6760.0,
+              "systemTotal": 6760.0,
+              "netTotal": 6760.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-PS-PM-HR",
+              "name": "Project management",
+              "quantity": 8.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 1320.0,
+              "systemTotal": 1320.0,
+              "netTotal": 1320.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 12130.0,
+            "net": 12130.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 1320.0,
+            "net": 1320.0
+          }
+        },
+        "quoteListTotal": 13450.0,
+        "quoteNetTotal": 13450.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddProjectManagement"
+        ]
+      }
+    },
+    {
+      "id": "R16-b",
+      "description": "9 network devices",
+      "quote": {
+        "quoteId": "R16-b",
+        "description": "9 network devices",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 5
+            },
+            {
+              "code": "BLN-SW24-G2",
+              "quantity": 4
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R16-b",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "name": "Brightline AP7 Access Point",
+              "quantity": 5.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 4475.0,
+              "systemTotal": 4475.0,
+              "netTotal": 4475.0
+            },
+            {
+              "code": "BLN-SW24-G2",
+              "name": "Brightline S24 Gen2 Switch",
+              "quantity": 4.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 6760.0,
+              "systemTotal": 6760.0,
+              "netTotal": 6760.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 11235.0,
+            "net": 11235.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 11235.0,
+        "quoteNetTotal": 11235.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": []
+      }
+    },
+    {
+      "id": "R16-c",
+      "description": "Project management on a small server quote",
+      "quote": {
+        "quoteId": "R16-c",
+        "description": "Project management on a small server quote",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "quantity": 3
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-PS-PM-HR",
+              "quantity": 8
+            }
+          ]
+        }
+      },
+      "expected": {
+        "quoteId": "R16-c",
+        "configurationChanges": [
+          "added KS-INST-SRV x3 to services",
+          "removed KS-PS-PM-HR from services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "name": "Arcadia R250 1U Rack Server",
+              "quantity": 3.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 14550.0,
+              "systemTotal": 14550.0,
+              "netTotal": 14550.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "name": "Server installation and rack/stack",
+              "quantity": 3.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 1950.0,
+              "systemTotal": 1950.0,
+              "netTotal": 1950.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 14550.0,
+            "net": 14550.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 1950.0,
+            "net": 1950.0
+          }
+        },
+        "quoteListTotal": 16500.0,
+        "quoteNetTotal": 16500.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddServerInstall",
+          "SyncServerInstallQty",
+          "ServersWithoutBackup"
+        ]
+      }
+    },
+    {
+      "id": "R16-d",
+      "description": "Rep already set 20 hours on a large quote",
+      "quote": {
+        "quoteId": "R16-d",
+        "description": "Rep already set 20 hours on a large quote",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 12
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-PS-PM-HR",
+              "quantity": 20
+            }
+          ]
+        }
+      },
+      "expected": {
+        "quoteId": "R16-d",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "name": "Brightline AP7 Access Point",
+              "quantity": 12.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 10740.0,
+              "systemTotal": 10740.0,
+              "netTotal": 10740.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-PS-PM-HR",
+              "name": "Project management",
+              "quantity": 20.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 3300.0,
+              "systemTotal": 3300.0,
+              "netTotal": 3300.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 10740.0,
+            "net": 10740.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 3300.0,
+            "net": 3300.0
+          }
+        },
+        "quoteListTotal": 14040.0,
+        "quoteNetTotal": 14040.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddProjectManagement"
+        ]
+      }
+    }
+  ]
+}

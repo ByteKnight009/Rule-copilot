@@ -1,0 +1,302 @@
+{
+  "requestId": "R09",
+  "cases": [
+    {
+      "id": "R09-a",
+      "description": "3 APs",
+      "quote": {
+        "quoteId": "R09-a",
+        "description": "3 APs",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 3
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R09-a",
+        "configurationChanges": [
+          "added KS-CAT6-07 x10 to hardware"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "name": "Brightline AP7 Access Point",
+              "quantity": 3.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 2685.0,
+              "systemTotal": 2685.0,
+              "netTotal": 2685.0
+            },
+            {
+              "code": "KS-CAT6-07",
+              "name": "Cat6 7 ft patch cable",
+              "quantity": 10.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 90.0,
+              "systemTotal": 90.0,
+              "netTotal": 90.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 2775.0,
+            "net": 2775.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 2775.0,
+        "quoteNetTotal": 2775.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddApPatchCables",
+          "SyncApPatchCablesQty"
+        ]
+      }
+    },
+    {
+      "id": "R09-b",
+      "description": "10 APs",
+      "quote": {
+        "quoteId": "R09-b",
+        "description": "10 APs",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 10
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R09-b",
+        "configurationChanges": [
+          "added KS-CAT6-07 x20 to hardware"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "name": "Brightline AP7 Access Point",
+              "quantity": 10.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 8950.0,
+              "systemTotal": 8950.0,
+              "netTotal": 8950.0
+            },
+            {
+              "code": "KS-CAT6-07",
+              "name": "Cat6 7 ft patch cable",
+              "quantity": 20.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 180.0,
+              "systemTotal": 180.0,
+              "netTotal": 180.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 9130.0,
+            "net": 9130.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 9130.0,
+        "quoteNetTotal": 9130.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddApPatchCables",
+          "SyncApPatchCablesQty"
+        ]
+      }
+    },
+    {
+      "id": "R09-c",
+      "description": "11 APs across two models",
+      "quote": {
+        "quoteId": "R09-c",
+        "description": "11 APs across two models",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 8
+            },
+            {
+              "code": "BLN-AP7-OUT",
+              "quantity": 3
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R09-c",
+        "configurationChanges": [
+          "added KS-CAT6-07 x30 to hardware"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "name": "Brightline AP7 Access Point",
+              "quantity": 8.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 7160.0,
+              "systemTotal": 7160.0,
+              "netTotal": 7160.0
+            },
+            {
+              "code": "BLN-AP7-OUT",
+              "name": "Brightline AP7-O Access Point",
+              "quantity": 3.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 4185.0,
+              "systemTotal": 4185.0,
+              "netTotal": 4185.0
+            },
+            {
+              "code": "KS-CAT6-07",
+              "name": "Cat6 7 ft patch cable",
+              "quantity": 30.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 270.0,
+              "systemTotal": 270.0,
+              "netTotal": 270.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 11615.0,
+            "net": 11615.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 11615.0,
+        "quoteNetTotal": 11615.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddApPatchCables",
+          "SyncApPatchCablesQty"
+        ]
+      }
+    },
+    {
+      "id": "R09-d",
+      "description": "Cables left on a quote with no APs",
+      "quote": {
+        "quoteId": "R09-d",
+        "description": "Cables left on a quote with no APs",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-SW24-G2",
+              "quantity": 1
+            },
+            {
+              "code": "KS-CAT6-07",
+              "quantity": 10
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R09-d",
+        "configurationChanges": [
+          "removed KS-CAT6-07 from hardware"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "BLN-SW24-G2",
+              "name": "Brightline S24 Gen2 Switch",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 1690.0,
+              "systemTotal": 1690.0,
+              "netTotal": 1690.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 1690.0,
+            "net": 1690.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 1690.0,
+        "quoteNetTotal": 1690.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": []
+      }
+    }
+  ]
+}

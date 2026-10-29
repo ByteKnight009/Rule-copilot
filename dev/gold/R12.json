@@ -1,0 +1,103 @@
+{
+  "requestId": "R12",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "SoftwareDiscountApproval",
+      "explanation": "Requires Sales Managers approval when any software line has a rep discount above 10%.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Approval",
+      "triggerType": "checkApproval",
+      "triggerAction": "",
+      "triggerCondition": "THERE_EXISTS(software, x, x.cpq_user_discount_type == 'percent' && x.cpq_user_discount > 10)",
+      "triggerParams": {},
+      "triggerOrder": 30,
+      "triggerStop": false,
+      "actionType": "needsApproval",
+      "actionParams": {
+        "reason": "A software line has a discount above 10%",
+        "approver": "Sales Managers"
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Requires Sales Managers approval when any software line has a rep discount above 10%.",
+  "selfTests": [
+    {
+      "description": "Software line at 12%",
+      "quote": {
+        "quoteId": "R12-a",
+        "description": "Software line at 12%",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "quantity": 60,
+              "userDiscount": 12,
+              "userDiscountType": "percent"
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "needs Sales Managers approval",
+      "passed": true
+    },
+    {
+      "description": "Software line at exactly 10%",
+      "quote": {
+        "quoteId": "R12-b",
+        "description": "Software line at exactly 10%",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "quantity": 60,
+              "userDiscount": 10,
+              "userDiscountType": "percent"
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    },
+    {
+      "description": "Hardware discounted, software not",
+      "quote": {
+        "quoteId": "R12-c",
+        "description": "Hardware discounted, software not",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 1,
+              "userDiscount": 10,
+              "userDiscountType": "percent"
+            }
+          ],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "quantity": 60
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x1 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    }
+  ]
+}

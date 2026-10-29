@@ -1,0 +1,98 @@
+{
+  "requestId": "R13",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "LargeHardwareVpApproval",
+      "explanation": "Requires VP Sales approval when the hardware section totals more than $100,000 after discounts.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Approval",
+      "triggerType": "checkApproval",
+      "triggerAction": "",
+      "triggerCondition": "hardware_cpq_net_subtotal > 100000",
+      "triggerParams": {},
+      "triggerOrder": 30,
+      "triggerStop": false,
+      "actionType": "needsApproval",
+      "actionParams": {
+        "reason": "Hardware over $100,000 after discounts",
+        "approver": "VP Sales"
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Requires VP Sales approval when the hardware section totals more than $100,000 after discounts.",
+  "selfTests": [
+    {
+      "description": "Nine large servers",
+      "quote": {
+        "quoteId": "R13-a",
+        "description": "Nine large servers",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R650-B",
+              "quantity": 9
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x9 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.; needs VP Sales approval",
+      "passed": true
+    },
+    {
+      "description": "Nine large servers at 15% off",
+      "quote": {
+        "quoteId": "R13-b",
+        "description": "Nine large servers at 15% off",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R650-B",
+              "quantity": 9,
+              "userDiscount": 15,
+              "userDiscountType": "percent"
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x9 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "Servers and storage",
+      "quote": {
+        "quoteId": "R13-c",
+        "description": "Servers and storage",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R650-B",
+              "quantity": 8
+            },
+            {
+              "code": "ARC-S200",
+              "quantity": 1
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x8 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.; needs VP Sales approval",
+      "passed": true
+    }
+  ]
+}

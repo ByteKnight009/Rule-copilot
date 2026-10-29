@@ -1,0 +1,75 @@
+{
+  "requestId": "R14",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "ServerInstallVolumeCredit",
+      "explanation": "Takes $500 off the server installation line when the quote has 10 or more servers.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Pricing",
+      "triggerType": "updatePrice",
+      "triggerAction": "",
+      "triggerCondition": "cpq_code == 'KS-INST-SRV' && CAT_QTY('Hardware/Servers', 'hardware') >= 10",
+      "triggerParams": {
+        "stage": "lineItemSubtotal"
+      },
+      "triggerOrder": 10,
+      "triggerStop": false,
+      "actionType": "addDiscount",
+      "actionParams": {
+        "label": "Installation volume credit",
+        "disUnit": "amount",
+        "disMethod": "fixed",
+        "disValue": 500
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Takes $500 off the server installation line when the quote has 10 or more servers.",
+  "selfTests": [
+    {
+      "description": "10 servers",
+      "quote": {
+        "quoteId": "R14-a",
+        "description": "10 servers",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "quantity": 10
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x10 to services; pricing rule adjusts KS-INST-SRV from 6500.00 to 6000.00; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "9 servers",
+      "quote": {
+        "quoteId": "R14-b",
+        "description": "9 servers",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "quantity": 9
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x9 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    }
+  ]
+}

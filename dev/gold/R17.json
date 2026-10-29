@@ -1,0 +1,110 @@
+{
+  "requestId": "R17",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "ServicesDiscountLargeHardware",
+      "explanation": "Takes 10% off every services line when the hardware list subtotal is over $75,000.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Pricing",
+      "triggerType": "updatePrice",
+      "triggerAction": "",
+      "triggerCondition": "PROD_IN_CAT(cpq_code, 'Services') && hardware_cpq_list_subtotal > 75000",
+      "triggerParams": {
+        "stage": "lineItemSubtotal"
+      },
+      "triggerOrder": 10,
+      "triggerStop": false,
+      "actionType": "addDiscount",
+      "actionParams": {
+        "label": "Services discount (hardware over $75K)",
+        "disUnit": "percent",
+        "disMethod": "fixed",
+        "disValue": 10
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [
+    {
+      "question": "How much hardware triggers the services discount, and how large is the discount?",
+      "answer": "10% off every services line when the hardware section's list subtotal, before discounts, is over $75,000."
+    }
+  ],
+  "explanation": "Takes 10% off every services line when the hardware list subtotal is over $75,000.",
+  "selfTests": [
+    {
+      "description": "Hardware list $86,800",
+      "quote": {
+        "quoteId": "R17-a",
+        "description": "Hardware list $86,800",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R650-B",
+              "quantity": 7
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x7 to services; pricing rule adjusts KS-INST-SRV from 4550.00 to 4095.00; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "Hardware list $74,400",
+      "quote": {
+        "quoteId": "R17-b",
+        "description": "Hardware list $74,400",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R650-B",
+              "quantity": 6
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x6 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "Hardware list $79,250 with a workshop",
+      "quote": {
+        "quoteId": "R17-c",
+        "description": "Hardware list $79,250 with a workshop",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R650-B",
+              "quantity": 6
+            },
+            {
+              "code": "ARC-R250-B",
+              "quantity": 1
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-PS-WORKSHOP",
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "expectation": "added KS-INST-SRV x7 to services; pricing rule adjusts KS-PS-WORKSHOP from 3500.00 to 3150.00; pricing rule adjusts KS-INST-SRV from 4550.00 to 4095.00; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    }
+  ]
+}

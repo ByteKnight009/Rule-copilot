@@ -1,0 +1,147 @@
+{
+  "requestId": "R08",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "AddStandardSupport",
+      "explanation": "Adds Halcyon Standard Support matching Secure Endpoint seats.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "updateProductGroup",
+      "triggerAction": "",
+      "triggerCondition": "HAS_PROD('HAL-SEP-1Y', 'software') && !HAS_PROD('HAL-SUP-PREM', 'software')",
+      "triggerParams": {},
+      "triggerOrder": 40,
+      "triggerStop": false,
+      "actionType": "addProduct",
+      "actionParams": {
+        "product": "Halcyon Standard Support",
+        "productCode": "HAL-SUP-STD",
+        "group": "software",
+        "quantity": "=PROD_QTY('HAL-SEP-1Y', 'software')"
+      }
+    },
+    {
+      "name": "SyncStandardSupportQty",
+      "explanation": "Keeps the Halcyon Standard Support quantity in step matching Secure Endpoint seats.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "updateProductGroup",
+      "triggerAction": "",
+      "triggerCondition": "HAS_PROD('HAL-SEP-1Y', 'software') && !HAS_PROD('HAL-SUP-PREM', 'software')",
+      "triggerParams": {},
+      "triggerOrder": 45,
+      "triggerStop": false,
+      "actionType": "setQuantity",
+      "actionParams": {
+        "product": "Halcyon Standard Support",
+        "productCode": "HAL-SUP-STD",
+        "group": "software",
+        "quantity": "=PROD_QTY('HAL-SEP-1Y', 'software')"
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Adds Halcyon Standard Support matching Secure Endpoint seats. Keeps the Halcyon Standard Support quantity in step matching Secure Endpoint seats.",
+  "selfTests": [
+    {
+      "description": "Secure Endpoint only",
+      "quote": {
+        "quoteId": "R08-a",
+        "description": "Secure Endpoint only",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "quantity": 120
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "added HAL-SUP-STD x120 to software",
+      "passed": true
+    },
+    {
+      "description": "Secure Endpoint with Premier Support",
+      "quote": {
+        "quoteId": "R08-b",
+        "description": "Secure Endpoint with Premier Support",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "quantity": 120
+            },
+            {
+              "code": "HAL-SUP-PREM",
+              "quantity": 120
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    },
+    {
+      "description": "Standard Support at the wrong seat count",
+      "quote": {
+        "quoteId": "R08-c",
+        "description": "Standard Support at the wrong seat count",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "quantity": 300
+            },
+            {
+              "code": "HAL-SUP-STD",
+              "quantity": 50
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "set HAL-SUP-STD quantity 50 -> 300",
+      "passed": true
+    },
+    {
+      "description": "Standard Support for Endpoint Lite users (no Secure Endpoint)",
+      "quote": {
+        "quoteId": "R08-d",
+        "description": "Standard Support for Endpoint Lite users (no Secure Endpoint)",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-EPL-1Y",
+              "quantity": 40
+            },
+            {
+              "code": "HAL-SUP-STD",
+              "quantity": 40
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    }
+  ]
+}

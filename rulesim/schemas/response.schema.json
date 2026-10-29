@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobileforce.example/rule-copilot/response.schema.json",
+  "title": "Rule Copilot: response to one admin request",
+  "type": "object",
+  "required": [
+    "requestId",
+    "outcome",
+    "rules",
+    "replaces",
+    "clarifications",
+    "explanation",
+    "selfTests"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "pattern": "^R[0-9]+$"
+    },
+    "outcome": {
+      "enum": [
+        "rules",
+        "unsupported",
+        "already_covered"
+      ]
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Rule objects (rules.schema.json). Empty unless outcome is 'rules'."
+    },
+    "replaces": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "Names of existing template rules this response removes or replaces."
+    },
+    "clarifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "question",
+          "answer"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "answer": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Plain-English explanation for the admin."
+    },
+    "selfTests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "description",
+          "quote",
+          "expectation",
+          "passed"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "object"
+          },
+          "expectation": {
+            "type": "string"
+          },
+          "passed": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "enum": [
+              "unsupported",
+              "already_covered"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "rules": {
+            "maxItems": 0
+          },
+          "replaces": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "requestId": "R12",
+  "cases": [
+    {
+      "id": "R12-a",
+      "description": "Software line at 12%",
+      "quote": {
+        "quoteId": "R12-a",
+        "description": "Software line at 12%",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "quantity": 60,
+              "userDiscount": 12,
+              "userDiscountType": "percent"
+            }
+          ],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R12-a",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "name": "Halcyon Secure Endpoint",
+              "quantity": 60.0,
+              "userDiscountPct": 12.0,
+              "listTotal": 2520.0,
+              "systemTotal": 2520.0,
+              "netTotal": 2217.6
+            }
+          ],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "software": {
+            "list": 2520.0,
+            "net": 2217.6
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 2520.0,
+        "quoteNetTotal": 2217.6,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [
+          {
+            "approver": "Sales Managers",
+            "reason": "A software line has a discount above 10%"
+          }
+        ],
+        "rulesFired": [
+          "SoftwareDiscountApproval"
+        ]
+      }
+    },
+    {
+      "id": "R12-b",
+      "description": "Software line at exactly 10%",
+      "quote": {
+        "quoteId": "R12-b",
+        "description": "Software line at exactly 10%",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "quantity": 60,
+              "userDiscount": 10,
+              "userDiscountType": "percent"
+            }
+          ],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R12-b",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "name": "Halcyon Secure Endpoint",
+              "quantity": 60.0,
+              "userDiscountPct": 10.0,
+              "listTotal": 2520.0,
+              "systemTotal": 2520.0,
+              "netTotal": 2268.0
+            }
+          ],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "software": {
+            "list": 2520.0,
+            "net": 2268.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 2520.0,
+        "quoteNetTotal": 2268.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": []
+      }
+    },
+    {
+      "id": "R12-c",
+      "description": "Hardware discounted, software not",
+      "quote": {
+        "quoteId": "R12-c",
+        "description": "Hardware discounted, software not",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 1,
+              "userDiscount": 10,
+              "userDiscountType": "percent"
+            }
+          ],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "quantity": 60
+            }
+          ],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R12-c",
+        "configurationChanges": [
+          "added KS-INST-SRV x1 to services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "name": "Arcadia R450 2U Rack Server",
+              "quantity": 1.0,
+              "userDiscountPct": 10.0,
+              "listTotal": 7900.0,
+              "systemTotal": 7900.0,
+              "netTotal": 7110.0
+            }
+          ],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "name": "Halcyon Secure Endpoint",
+              "quantity": 60.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 2520.0,
+              "systemTotal": 2520.0,
+              "netTotal": 2520.0
+            }
+          ],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "name": "Server installation and rack/stack",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 650.0,
+              "systemTotal": 650.0,
+              "netTotal": 650.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 7900.0,
+            "net": 7110.0
+          },
+          "software": {
+            "list": 2520.0,
+            "net": 2520.0
+          },
+          "services": {
+            "list": 650.0,
+            "net": 650.0
+          }
+        },
+        "quoteListTotal": 11070.0,
+        "quoteNetTotal": 10280.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddServerInstall",
+          "SyncServerInstallQty",
+          "ServersWithoutBackup"
+        ]
+      }
+    }
+  ]
+}

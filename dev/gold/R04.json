@@ -1,0 +1,124 @@
+{
+  "requestId": "R04",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "DrivesInFours",
+      "explanation": "Blocks quotes where the 12TB drive quantity isn't a multiple of 4.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "validate",
+      "triggerAction": "",
+      "triggerCondition": "PROD_QTY('ARC-HDD-12T', 'hardware') % 4 != 0",
+      "triggerParams": {},
+      "triggerOrder": 100,
+      "triggerStop": false,
+      "actionType": "error",
+      "actionParams": {
+        "message": "12TB S200 drives must be ordered in multiples of 4."
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Blocks quotes where the 12TB drive quantity isn't a multiple of 4.",
+  "selfTests": [
+    {
+      "description": "6 drives",
+      "quote": {
+        "quoteId": "R04-a",
+        "description": "6 drives",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-S200",
+              "quantity": 1
+            },
+            {
+              "code": "ARC-HDD-12T",
+              "quantity": 6
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "error: 12TB S200 drives must be ordered in multiples of 4.",
+      "passed": true
+    },
+    {
+      "description": "8 drives",
+      "quote": {
+        "quoteId": "R04-b",
+        "description": "8 drives",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-S200",
+              "quantity": 1
+            },
+            {
+              "code": "ARC-HDD-12T",
+              "quantity": 8
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    },
+    {
+      "description": "4 drives",
+      "quote": {
+        "quoteId": "R04-c",
+        "description": "4 drives",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-S200",
+              "quantity": 1
+            },
+            {
+              "code": "ARC-HDD-12T",
+              "quantity": 4
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    },
+    {
+      "description": "Array with no drives",
+      "quote": {
+        "quoteId": "R04-d",
+        "description": "Array with no drives",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-S200",
+              "quantity": 1
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    }
+  ]
+}

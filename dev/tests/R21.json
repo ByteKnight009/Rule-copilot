@@ -1,0 +1,175 @@
+{
+  "requestId": "R21",
+  "cases": [
+    {
+      "id": "R21-a",
+      "description": "About 18.5% total discount",
+      "quote": {
+        "quoteId": "R21-a",
+        "description": "About 18.5% total discount",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 4,
+              "userDiscount": 20,
+              "userDiscountType": "percent"
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R21-a",
+        "configurationChanges": [
+          "added KS-INST-SRV x4 to services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "name": "Arcadia R450 2U Rack Server",
+              "quantity": 4.0,
+              "userDiscountPct": 20.0,
+              "listTotal": 31600.0,
+              "systemTotal": 31600.0,
+              "netTotal": 25280.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "name": "Server installation and rack/stack",
+              "quantity": 4.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 2600.0,
+              "systemTotal": 2600.0,
+              "netTotal": 2600.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 31600.0,
+            "net": 25280.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 2600.0,
+            "net": 2600.0
+          }
+        },
+        "quoteListTotal": 34200.0,
+        "quoteNetTotal": 27880.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "AddServerInstall",
+          "SyncServerInstallQty",
+          "ServersWithoutBackup"
+        ]
+      }
+    },
+    {
+      "id": "R21-b",
+      "description": "About 23% total discount",
+      "quote": {
+        "quoteId": "R21-b",
+        "description": "About 23% total discount",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 4,
+              "userDiscount": 25,
+              "userDiscountType": "percent"
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R21-b",
+        "configurationChanges": [
+          "added KS-INST-SRV x4 to services"
+        ],
+        "lines": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "name": "Arcadia R450 2U Rack Server",
+              "quantity": 4.0,
+              "userDiscountPct": 25.0,
+              "listTotal": 31600.0,
+              "systemTotal": 31600.0,
+              "netTotal": 23700.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "name": "Server installation and rack/stack",
+              "quantity": 4.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 2600.0,
+              "systemTotal": 2600.0,
+              "netTotal": 2600.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 31600.0,
+            "net": 23700.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 2600.0,
+            "net": 2600.0
+          }
+        },
+        "quoteListTotal": 34200.0,
+        "quoteNetTotal": 26300.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote includes servers but no Halcyon Cloud Backup. Consider adding backup."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [
+          {
+            "approver": "Sales Managers",
+            "reason": "Total discount exceeds 20% of list price"
+          }
+        ],
+        "rulesFired": [
+          "AddServerInstall",
+          "SyncServerInstallQty",
+          "ManagerApprovalDiscount20",
+          "ServersWithoutBackup"
+        ]
+      }
+    }
+  ]
+}

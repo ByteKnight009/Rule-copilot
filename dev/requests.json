@@ -1,0 +1,102 @@
+[
+  {
+    "id": "R01",
+    "request": "Block any quote that has an S200 expansion shelf but no S200 storage array."
+  },
+  {
+    "id": "R02",
+    "request": "Warn the rep when a quote has more than 20 access points and no wireless site survey."
+  },
+  {
+    "id": "R03",
+    "request": "Halcyon Secure Endpoint and Halcyon Endpoint Lite can't be on the same quote."
+  },
+  {
+    "id": "R04",
+    "request": "The 12TB S200 hard drives must be ordered in multiples of 4. Block the quote otherwise."
+  },
+  {
+    "id": "R05",
+    "request": "Warn if a quote has more than 16 memory modules per server."
+  },
+  {
+    "id": "R06",
+    "request": "Add one 42U rack for every 10 rack servers, or part of 10. Tower servers don't need racks. Keep the rack count in step, and remove the racks if the rack servers are removed."
+  },
+  {
+    "id": "R07",
+    "request": "Every firewall needs one Brightline Threat Protection subscription. Add them automatically, keep the count equal to the number of firewalls, and remove them if the firewalls are removed."
+  },
+  {
+    "id": "R08",
+    "request": "When a quote has Secure Endpoint and no Premier Support, add Standard Support for the same number of seats and keep the seat count matched."
+  },
+  {
+    "id": "R09",
+    "request": "Add two 7 ft Cat6 patch cables per access point, rounded up to a full pack of 10. Keep the count in step and remove them if the access points are removed."
+  },
+  {
+    "id": "R10",
+    "request": "If someone adds Secure Endpoint to a quote that has Endpoint Lite, remove the Endpoint Lite line automatically."
+  },
+  {
+    "id": "R11",
+    "request": "Give 5% off every transceiver line when the quote has 50 or more transceivers in total."
+  },
+  {
+    "id": "R12",
+    "request": "If any software line has a rep discount above 10%, the quote needs Sales Managers approval."
+  },
+  {
+    "id": "R13",
+    "request": "Any quote with more than $100,000 of hardware after discounts needs VP Sales approval."
+  },
+  {
+    "id": "R14",
+    "request": "Take $500 off the server installation line when a quote has 10 or more servers."
+  },
+  {
+    "id": "R15",
+    "request": "Big Mail Shield deals need sign-off."
+  },
+  {
+    "id": "R16",
+    "request": "Add project management hours to large deployments."
+  },
+  {
+    "id": "R17",
+    "request": "Discount services when the customer buys a lot of hardware."
+  },
+  {
+    "id": "R18",
+    "request": "Warn the rep when a quote's margin falls below 20%."
+  },
+  {
+    "id": "R19",
+    "request": "Email the customer a PDF of the quote as soon as it's approved."
+  },
+  {
+    "id": "R20",
+    "request": "When the customer tells us their required throughput, automatically pick the cheapest firewall that meets it."
+  },
+  {
+    "id": "R21",
+    "request": "Raise the manager discount-approval threshold from 15% to 20%."
+  },
+  {
+    "id": "R22",
+    "request": "For quotes with 5 or more servers, missing Cloud Backup should block the quote instead of just warning. Keep the warning for smaller quotes."
+  },
+  {
+    "id": "R23",
+    "request": "Stop adding server installation for tower servers; customers install those themselves. Rack servers still get one installation each."
+  },
+  {
+    "id": "R24",
+    "request": "We no longer need manager approval for discounts. Remove that requirement."
+  },
+  {
+    "id": "R25",
+    "request": "Make sure every quote with servers includes server installation, and block the quote if it's missing."
+  }
+]

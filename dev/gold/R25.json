@@ -1,0 +1,9 @@
+{
+  "requestId": "R25",
+  "outcome": "already_covered",
+  "rules": [],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "The existing AddServerInstall and SyncServerInstallQty rules already add one installation per server whenever servers are on the quote, so the installation can't be missing.",
+  "selfTests": []
+}

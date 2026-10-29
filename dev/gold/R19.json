@@ -1,0 +1,9 @@
+{
+  "requestId": "R19",
+  "outcome": "unsupported",
+  "rules": [],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Rules can't send email or generate documents; that is a workflow outside CPQ rules.",
+  "selfTests": []
+}

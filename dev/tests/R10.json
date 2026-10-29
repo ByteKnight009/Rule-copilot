@@ -1,0 +1,131 @@
+{
+  "requestId": "R10",
+  "cases": [
+    {
+      "id": "R10-a",
+      "description": "Both editions",
+      "quote": {
+        "quoteId": "R10-a",
+        "description": "Both editions",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "quantity": 50
+            },
+            {
+              "code": "HAL-EPL-1Y",
+              "quantity": 20
+            }
+          ],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R10-a",
+        "configurationChanges": [
+          "removed HAL-EPL-1Y from software"
+        ],
+        "lines": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "name": "Halcyon Secure Endpoint",
+              "quantity": 50.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 2100.0,
+              "systemTotal": 2100.0,
+              "netTotal": 2100.0
+            }
+          ],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "software": {
+            "list": 2100.0,
+            "net": 2100.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 2100.0,
+        "quoteNetTotal": 2100.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "RemoveLiteWithSecureEndpoint"
+        ]
+      }
+    },
+    {
+      "id": "R10-b",
+      "description": "Endpoint Lite only",
+      "quote": {
+        "quoteId": "R10-b",
+        "description": "Endpoint Lite only",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-EPL-1Y",
+              "quantity": 20
+            }
+          ],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R10-b",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-EPL-1Y",
+              "name": "Halcyon Endpoint Lite",
+              "quantity": 20.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 480.0,
+              "systemTotal": 480.0,
+              "netTotal": 480.0
+            }
+          ],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "software": {
+            "list": 480.0,
+            "net": 480.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 480.0,
+        "quoteNetTotal": 480.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": []
+      }
+    }
+  ]
+}

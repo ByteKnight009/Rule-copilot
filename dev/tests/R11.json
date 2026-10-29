@@ -1,0 +1,225 @@
+{
+  "requestId": "R11",
+  "cases": [
+    {
+      "id": "R11-a",
+      "description": "Exactly 50 transceivers of two types",
+      "quote": {
+        "quoteId": "R11-a",
+        "description": "Exactly 50 transceivers of two types",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-SFP28-25SR",
+              "quantity": 30
+            },
+            {
+              "code": "BLN-QSFP-100SR",
+              "quantity": 20
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R11-a",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [
+            {
+              "code": "BLN-SFP28-25SR",
+              "name": "Brightline 25G SFP28 SR Transceiver",
+              "quantity": 30.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 3870.0,
+              "systemTotal": 3676.5,
+              "netTotal": 3676.5
+            },
+            {
+              "code": "BLN-QSFP-100SR",
+              "name": "Brightline 100G QSFP28 SR4 Transceiver",
+              "quantity": 20.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 7780.0,
+              "systemTotal": 7391.0,
+              "netTotal": 7391.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 11650.0,
+            "net": 11067.5
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 11650.0,
+        "quoteNetTotal": 11067.5,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "TransceiverVolumeDiscount"
+        ]
+      }
+    },
+    {
+      "id": "R11-b",
+      "description": "49 transceivers",
+      "quote": {
+        "quoteId": "R11-b",
+        "description": "49 transceivers",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-SFP28-25SR",
+              "quantity": 30
+            },
+            {
+              "code": "BLN-QSFP-100SR",
+              "quantity": 19
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R11-b",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [
+            {
+              "code": "BLN-SFP28-25SR",
+              "name": "Brightline 25G SFP28 SR Transceiver",
+              "quantity": 30.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 3870.0,
+              "systemTotal": 3870.0,
+              "netTotal": 3870.0
+            },
+            {
+              "code": "BLN-QSFP-100SR",
+              "name": "Brightline 100G QSFP28 SR4 Transceiver",
+              "quantity": 19.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 7391.0,
+              "systemTotal": 7391.0,
+              "netTotal": 7391.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 11261.0,
+            "net": 11261.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 11261.0,
+        "quoteNetTotal": 11261.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": []
+      }
+    },
+    {
+      "id": "R11-c",
+      "description": "60 transceivers plus DAC cables (not transceivers)",
+      "quote": {
+        "quoteId": "R11-c",
+        "description": "60 transceivers plus DAC cables (not transceivers)",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-SFP-10SR",
+              "quantity": 60
+            },
+            {
+              "code": "BLN-DAC-25G-3M",
+              "quantity": 10
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R11-c",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [
+            {
+              "code": "BLN-SFP-10SR",
+              "name": "Brightline 10G SFP+ SR Transceiver",
+              "quantity": 60.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 4320.0,
+              "systemTotal": 4104.0,
+              "netTotal": 4104.0
+            },
+            {
+              "code": "BLN-DAC-25G-3M",
+              "name": "Brightline 25G SFP28 Direct Attach Copper Cable",
+              "quantity": 10.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 580.0,
+              "systemTotal": 580.0,
+              "netTotal": 580.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 4900.0,
+            "net": 4684.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 4900.0,
+        "quoteNetTotal": 4684.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "TransceiverVolumeDiscount"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "requestId": "R15",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "LargeMailShieldApproval",
+      "explanation": "Requires VP Sales approval when a quote has more than 500 Mail Shield users.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Approval",
+      "triggerType": "checkApproval",
+      "triggerAction": "",
+      "triggerCondition": "PROD_QTY('HAL-MSH-1Y', 'software') > 500",
+      "triggerParams": {},
+      "triggerOrder": 30,
+      "triggerStop": false,
+      "actionType": "needsApproval",
+      "actionParams": {
+        "reason": "Mail Shield over 500 users",
+        "approver": "VP Sales"
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [
+    {
+      "question": "What size of Mail Shield deal needs sign-off, and which approver group should approve it?",
+      "answer": "More than 500 Mail Shield users on a quote. VP Sales signs off."
+    }
+  ],
+  "explanation": "Requires VP Sales approval when a quote has more than 500 Mail Shield users.",
+  "selfTests": [
+    {
+      "description": "501 users",
+      "quote": {
+        "quoteId": "R15-a",
+        "description": "501 users",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-MSH-1Y",
+              "quantity": 501
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "needs VP Sales approval",
+      "passed": true
+    },
+    {
+      "description": "500 users",
+      "quote": {
+        "quoteId": "R15-b",
+        "description": "500 users",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-MSH-1Y",
+              "quantity": 500
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    }
+  ]
+}

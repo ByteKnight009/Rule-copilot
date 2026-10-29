@@ -1,0 +1,9 @@
+{
+  "requestId": "R18",
+  "outcome": "unsupported",
+  "rules": [],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Rule conditions can't see product cost, so margin can't be computed in a rule.",
+  "selfTests": []
+}

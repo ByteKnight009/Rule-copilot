@@ -1,0 +1,283 @@
+{
+  "requestId": "R02",
+  "cases": [
+    {
+      "id": "R02-a",
+      "description": "21 indoor APs, no survey",
+      "quote": {
+        "quoteId": "R02-a",
+        "description": "21 indoor APs, no survey",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 21
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R02-a",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "name": "Brightline AP7 Access Point",
+              "quantity": 21.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 18795.0,
+              "systemTotal": 18795.0,
+              "netTotal": 18795.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 18795.0,
+            "net": 18795.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 18795.0,
+        "quoteNetTotal": 18795.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote has more than 20 access points. Consider adding a predictive wireless site survey."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "LargeWirelessNeedsSurvey"
+        ]
+      }
+    },
+    {
+      "id": "R02-b",
+      "description": "21 indoor APs with a survey",
+      "quote": {
+        "quoteId": "R02-b",
+        "description": "21 indoor APs with a survey",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 21
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-PS-SURVEY",
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "expected": {
+        "quoteId": "R02-b",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "name": "Brightline AP7 Access Point",
+              "quantity": 21.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 18795.0,
+              "systemTotal": 18795.0,
+              "netTotal": 18795.0
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-PS-SURVEY",
+              "name": "Predictive wireless site survey",
+              "quantity": 1.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 2400.0,
+              "systemTotal": 2400.0,
+              "netTotal": 2400.0
+            }
+          ]
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 18795.0,
+            "net": 18795.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 2400.0,
+            "net": 2400.0
+          }
+        },
+        "quoteListTotal": 21195.0,
+        "quoteNetTotal": 21195.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": []
+      }
+    },
+    {
+      "id": "R02-c",
+      "description": "Exactly 20 APs (boundary)",
+      "quote": {
+        "quoteId": "R02-c",
+        "description": "Exactly 20 APs (boundary)",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 20
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R02-c",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "name": "Brightline AP7 Access Point",
+              "quantity": 20.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 17900.0,
+              "systemTotal": 17900.0,
+              "netTotal": 17900.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 17900.0,
+            "net": 17900.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 17900.0,
+        "quoteNetTotal": 17900.0,
+        "messages": [],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": []
+      }
+    },
+    {
+      "id": "R02-d",
+      "description": "Indoor and outdoor APs totaling 21",
+      "quote": {
+        "quoteId": "R02-d",
+        "description": "Indoor and outdoor APs totaling 21",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "quantity": 15
+            },
+            {
+              "code": "BLN-AP7-OUT",
+              "quantity": 6
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expected": {
+        "quoteId": "R02-d",
+        "configurationChanges": [],
+        "lines": {
+          "hardware": [
+            {
+              "code": "BLN-AP7",
+              "name": "Brightline AP7 Access Point",
+              "quantity": 15.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 13425.0,
+              "systemTotal": 13425.0,
+              "netTotal": 13425.0
+            },
+            {
+              "code": "BLN-AP7-OUT",
+              "name": "Brightline AP7-O Access Point",
+              "quantity": 6.0,
+              "userDiscountPct": 0.0,
+              "listTotal": 8370.0,
+              "systemTotal": 8370.0,
+              "netTotal": 8370.0
+            }
+          ],
+          "software": [],
+          "services": []
+        },
+        "groupSubtotals": {
+          "hardware": {
+            "list": 21795.0,
+            "net": 21795.0
+          },
+          "software": {
+            "list": 0.0,
+            "net": 0.0
+          },
+          "services": {
+            "list": 0.0,
+            "net": 0.0
+          }
+        },
+        "quoteListTotal": 21795.0,
+        "quoteNetTotal": 21795.0,
+        "messages": [
+          {
+            "type": "warning",
+            "message": "This quote has more than 20 access points. Consider adding a predictive wireless site survey."
+          }
+        ],
+        "blocked": false,
+        "approvalsRequired": [],
+        "rulesFired": [
+          "LargeWirelessNeedsSurvey"
+        ]
+      }
+    }
+  ]
+}
