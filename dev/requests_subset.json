@@ -1,0 +1,4 @@
+[
+  {"id": "R01", "request": "Block any quote that has an S200 expansion shelf but no S200 storage array."},
+  {"id": "R02", "request": "Warn the rep when a quote has more than 20 access points and no wireless site survey."}
+]

@@ -14,3 +14,5 @@ env/
 # Temporary test outputs (keep final dev responses when ready)
 *.log
 report.json
+
+api_key.txt
