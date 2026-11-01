@@ -1,117 +1,117 @@
-{
-  "requestId": "R23",
-  "outcome": "rules",
-  "rules": [
-    {
-      "name": "AddServerInstallRackOnly",
-      "explanation": "Adds Server installation and rack/stack only for rack servers, not tower servers.",
-      "sourceType": "Quote",
-      "sourceName": "Kestrel Standard Quote",
-      "scope": "Configuration",
-      "triggerType": "updateProductGroup",
-      "triggerAction": "",
-      "triggerCondition": "(PROD_QTY('ARC-R250-B','hardware')+PROD_QTY('ARC-R450-B','hardware')+PROD_QTY('ARC-R650-B','hardware'))>0",
-      "triggerParams": {},
-      "triggerOrder": 40,
-      "triggerStop": false,
-      "actionType": "addDeleteProduct",
-      "actionParams": {
-        "product": "Server installation and rack/stack",
-        "productCode": "KS-INST-SRV",
-        "group": "services",
-        "quantity": "=PROD_QTY('ARC-R250-B','hardware')+PROD_QTY('ARC-R450-B','hardware')+PROD_QTY('ARC-R650-B','hardware')"
-      }
-    },
-    {
-      "name": "SyncServerInstallRackOnly",
-      "explanation": "Keeps Server installation and rack/stack quantity equal to number of rack servers.",
-      "sourceType": "Quote",
-      "sourceName": "Kestrel Standard Quote",
-      "scope": "Configuration",
-      "triggerType": "updateProductGroup",
-      "triggerAction": "",
-      "triggerCondition": "(PROD_QTY('ARC-R250-B','hardware')+PROD_QTY('ARC-R450-B','hardware')+PROD_QTY('ARC-R650-B','hardware'))>0",
-      "triggerParams": {},
-      "triggerOrder": 45,
-      "triggerStop": false,
-      "actionType": "setQuantity",
-      "actionParams": {
-        "product": "Server installation and rack/stack",
-        "productCode": "KS-INST-SRV",
-        "group": "services",
-        "quantity": "=PROD_QTY('ARC-R250-B','hardware')+PROD_QTY('ARC-R450-B','hardware')+PROD_QTY('ARC-R650-B','hardware')"
-      }
-    }
-  ],
-  "replaces": [
-    "AddServerInstall",
-    "SyncServerInstallQty"
-  ],
-  "clarifications": [],
-  "explanation": "Replaces the original server installation rules to exclude tower servers (ARC\u2011T150\u2011B) while still adding one installation per rack server. The two new rules use the same trigger condition and quantity expression to add and sync the installation line only for rack servers.",
-  "selfTests": [
-    {
-      "description": "Rack server triggers installation",
-      "quote": {
-        "quoteId": "T1",
-        "description": "Quote with one rack server",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [
-            {
-              "code": "ARC-R450-B",
-              "quantity": 1
-            }
-          ],
-          "software": [],
-          "services": []
-        }
-      },
-      "expectation": "added KS-INST-SRV x1 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
-      "passed": true
-    },
-    {
-      "description": "Tower server does not trigger installation",
-      "quote": {
-        "quoteId": "T2",
-        "description": "Quote with one tower server",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [
-            {
-              "code": "ARC-T150-B",
-              "quantity": 1
-            }
-          ],
-          "software": [],
-          "services": []
-        }
-      },
-      "expectation": "warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
-      "passed": true
-    },
-    {
-      "description": "No servers, no installation",
-      "quote": {
-        "quoteId": "T3",
-        "description": "Quote with no servers",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [
-            {
-              "code": "ARC-HDD-12T",
-              "quantity": 4
-            }
-          ],
-          "software": [],
-          "services": []
-        }
-      },
-      "expectation": "no changes, messages, or approvals",
-      "passed": true
-    }
-  ]
+{
+  "requestId": "R23",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "AddServerInstallRackOnly",
+      "explanation": "Adds Server installation and rack/stack only for rack servers, not tower servers.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "updateProductGroup",
+      "triggerAction": "",
+      "triggerCondition": "(PROD_QTY('ARC-R250-B','hardware')+PROD_QTY('ARC-R450-B','hardware')+PROD_QTY('ARC-R650-B','hardware'))>0",
+      "triggerParams": {},
+      "triggerOrder": 40,
+      "triggerStop": false,
+      "actionType": "addDeleteProduct",
+      "actionParams": {
+        "product": "Server installation and rack/stack",
+        "productCode": "KS-INST-SRV",
+        "group": "services",
+        "quantity": "=PROD_QTY('ARC-R250-B','hardware')+PROD_QTY('ARC-R450-B','hardware')+PROD_QTY('ARC-R650-B','hardware')"
+      }
+    },
+    {
+      "name": "SyncServerInstallRackOnly",
+      "explanation": "Keeps Server installation and rack/stack quantity equal to number of rack servers.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "updateProductGroup",
+      "triggerAction": "",
+      "triggerCondition": "(PROD_QTY('ARC-R250-B','hardware')+PROD_QTY('ARC-R450-B','hardware')+PROD_QTY('ARC-R650-B','hardware'))>0",
+      "triggerParams": {},
+      "triggerOrder": 45,
+      "triggerStop": false,
+      "actionType": "setQuantity",
+      "actionParams": {
+        "product": "Server installation and rack/stack",
+        "productCode": "KS-INST-SRV",
+        "group": "services",
+        "quantity": "=PROD_QTY('ARC-R250-B','hardware')+PROD_QTY('ARC-R450-B','hardware')+PROD_QTY('ARC-R650-B','hardware')"
+      }
+    }
+  ],
+  "replaces": [
+    "AddServerInstall",
+    "SyncServerInstallQty"
+  ],
+  "clarifications": [],
+  "explanation": "Replaces the original server installation rules to exclude tower servers (ARC\u2011T150\u2011B) while still adding one installation per rack server. The two new rules use the same trigger condition and quantity expression to add and sync the installation line only for rack servers.",
+  "selfTests": [
+    {
+      "description": "Rack server triggers installation",
+      "quote": {
+        "quoteId": "T1",
+        "description": "Quote with one rack server",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 1
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x1 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "Tower server does not trigger installation",
+      "quote": {
+        "quoteId": "T2",
+        "description": "Quote with one tower server",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-T150-B",
+              "quantity": 1
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "No servers, no installation",
+      "quote": {
+        "quoteId": "T3",
+        "description": "Quote with no servers",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-HDD-12T",
+              "quantity": 4
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    }
+  ]
 }

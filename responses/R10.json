@@ -1,97 +1,97 @@
-{
-  "requestId": "R10",
-  "outcome": "rules",
-  "rules": [
-    {
-      "name": "RemoveEndpointLiteWhenSecureEndpointAdded",
-      "explanation": "Automatically removes Halcyon Endpoint Lite when Secure Endpoint is added to the quote.",
-      "sourceType": "Quote",
-      "sourceName": "Kestrel Standard Quote",
-      "scope": "Configuration",
-      "triggerType": "updateProductGroup",
-      "triggerAction": "",
-      "triggerCondition": "HAS_PROD('HAL-SEP-1Y','software') && HAS_PROD('HAL-EPL-1Y','software')",
-      "triggerParams": {},
-      "triggerOrder": 10,
-      "triggerStop": false,
-      "actionType": "deleteProduct",
-      "actionParams": {
-        "product": "Halcyon Endpoint Lite",
-        "productCode": "HAL-EPL-1Y",
-        "group": "software"
-      }
-    }
-  ],
-  "replaces": [],
-  "clarifications": [],
-  "explanation": "This rule ensures that if a customer adds the Secure Endpoint product (HAL-SEP-1Y) to a quote that already contains the Endpoint Lite product (HAL-EPL-1Y), the Endpoint Lite line is automatically removed to avoid duplicate or conflicting licensing.",
-  "selfTests": [
-    {
-      "description": "Add Secure Endpoint to quote that already contains Endpoint Lite \u2013 should trigger removal of Endpoint Lite",
-      "quote": {
-        "quoteId": "T1",
-        "description": "Secure Endpoint added with Endpoint Lite present",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [],
-          "software": [
-            {
-              "code": "HAL-SEP-1Y",
-              "quantity": 1
-            },
-            {
-              "code": "HAL-EPL-1Y",
-              "quantity": 1
-            }
-          ],
-          "services": []
-        }
-      },
-      "expectation": "removed HAL-EPL-1Y from software",
-      "passed": true
-    },
-    {
-      "description": "Add Secure Endpoint to quote that does NOT contain Endpoint Lite \u2013 no removal should occur",
-      "quote": {
-        "quoteId": "T2",
-        "description": "Secure Endpoint added without Endpoint Lite",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [],
-          "software": [
-            {
-              "code": "HAL-SEP-1Y",
-              "quantity": 1
-            }
-          ],
-          "services": []
-        }
-      },
-      "expectation": "no changes, messages, or approvals",
-      "passed": true
-    },
-    {
-      "description": "Add Endpoint Lite without Secure Endpoint \u2013 no removal should occur",
-      "quote": {
-        "quoteId": "T3",
-        "description": "Endpoint Lite added alone",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [],
-          "software": [
-            {
-              "code": "HAL-EPL-1Y",
-              "quantity": 1
-            }
-          ],
-          "services": []
-        }
-      },
-      "expectation": "no changes, messages, or approvals",
-      "passed": true
-    }
-  ]
+{
+  "requestId": "R10",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "RemoveEndpointLiteWhenSecureEndpointAdded",
+      "explanation": "Automatically removes Halcyon Endpoint Lite when Secure Endpoint is added to the quote.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "updateProductGroup",
+      "triggerAction": "",
+      "triggerCondition": "HAS_PROD('HAL-SEP-1Y','software') && HAS_PROD('HAL-EPL-1Y','software')",
+      "triggerParams": {},
+      "triggerOrder": 10,
+      "triggerStop": false,
+      "actionType": "deleteProduct",
+      "actionParams": {
+        "product": "Halcyon Endpoint Lite",
+        "productCode": "HAL-EPL-1Y",
+        "group": "software"
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "This rule ensures that if a customer adds the Secure Endpoint product (HAL-SEP-1Y) to a quote that already contains the Endpoint Lite product (HAL-EPL-1Y), the Endpoint Lite line is automatically removed to avoid duplicate or conflicting licensing.",
+  "selfTests": [
+    {
+      "description": "Add Secure Endpoint to quote that already contains Endpoint Lite \u2013 should trigger removal of Endpoint Lite",
+      "quote": {
+        "quoteId": "T1",
+        "description": "Secure Endpoint added with Endpoint Lite present",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "quantity": 1
+            },
+            {
+              "code": "HAL-EPL-1Y",
+              "quantity": 1
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "removed HAL-EPL-1Y from software",
+      "passed": true
+    },
+    {
+      "description": "Add Secure Endpoint to quote that does NOT contain Endpoint Lite \u2013 no removal should occur",
+      "quote": {
+        "quoteId": "T2",
+        "description": "Secure Endpoint added without Endpoint Lite",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "quantity": 1
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    },
+    {
+      "description": "Add Endpoint Lite without Secure Endpoint \u2013 no removal should occur",
+      "quote": {
+        "quoteId": "T3",
+        "description": "Endpoint Lite added alone",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-EPL-1Y",
+              "quantity": 1
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    }
+  ]
 }

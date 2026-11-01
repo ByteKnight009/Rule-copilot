@@ -1,4 +1,4 @@
-﻿"""OpenAI-compatible LLM client (Groq / Gemini / Ollama) with safe retries and TPM pacing."""
+"""OpenAI-compatible LLM client (Groq / Gemini / Ollama) with safe retries and TPM pacing."""
 import json
 import os
 import re

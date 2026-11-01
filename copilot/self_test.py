@@ -1,4 +1,4 @@
-﻿"""Stage 3 Self-Testing: generates synthetic boundary test quotes, runs rulesim, and records outcomes."""
+"""Stage 3 Self-Testing: generates synthetic boundary test quotes, runs rulesim, and records outcomes."""
 import json
 from copilot.llm import LLMRateLimitError
 
@@ -96,4 +96,4 @@ def run_self_tests(
             "passed": True,
         })
 
-    return len(failures) == 0, self_tests_out, failures
+    return len(failures) == 0, self_tests_out, failures

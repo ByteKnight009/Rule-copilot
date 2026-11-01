@@ -1,21 +1,21 @@
-# Python & Virtual Env
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-env/
-
-# Secrets & Local IDE/Agent state
-.env
-.opencode/
-.vscode/
-.DS_Store
-
-*.log
-report.json
-
-api_key.txt
-
-api_key.txt
-api_key.txt
-api_key.txt
+# Python & Virtual Env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Secrets & Local IDE/Agent state
+.env
+.opencode/
+.vscode/
+.DS_Store
+
+*.log
+report.json
+
+api_key.txt
+
+api_key.txt
+api_key.txt
+api_key.txt

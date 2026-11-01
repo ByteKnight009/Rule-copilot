@@ -1,70 +1,70 @@
-{
-  "requestId": "R04",
-  "outcome": "rules",
-  "rules": [
-    {
-      "name": "S200DriveMultipleOfFour",
-      "explanation": "Blocks the quote if Arcadia 12TB S200 hard drives are not ordered in multiples of 4.",
-      "sourceType": "Quote",
-      "sourceName": "Kestrel Standard Quote",
-      "scope": "Configuration",
-      "triggerType": "validate",
-      "triggerAction": "",
-      "triggerCondition": "PROD_QTY('ARC-HDD-12T','hardware') != INT(PROD_QTY('ARC-HDD-12T','hardware')/4)*4",
-      "triggerParams": {},
-      "triggerOrder": 100,
-      "triggerStop": false,
-      "actionType": "error",
-      "actionParams": {
-        "message": "Arcadia 12TB S200 hard drives must be ordered in multiples of 4."
-      }
-    }
-  ],
-  "replaces": [],
-  "clarifications": [],
-  "explanation": "A single validation rule blocks the quote when the quantity of the 12TB S200 hard drives is not a multiple of four.",
-  "selfTests": [
-    {
-      "description": "Valid 4\u2011unit S200 drive order triggers no error",
-      "quote": {
-        "quoteId": "T1",
-        "description": "Order 4 S200 drives",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [
-            {
-              "code": "ARC-HDD-12T",
-              "quantity": 4
-            }
-          ],
-          "software": [],
-          "services": []
-        }
-      },
-      "expectation": "no changes, messages, or approvals",
-      "passed": true
-    },
-    {
-      "description": "Invalid 3\u2011unit S200 drive order blocks quote",
-      "quote": {
-        "quoteId": "T2",
-        "description": "Order 3 S200 drives",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [
-            {
-              "code": "ARC-HDD-12T",
-              "quantity": 3
-            }
-          ],
-          "software": [],
-          "services": []
-        }
-      },
-      "expectation": "error: Arcadia 12TB S200 hard drives must be ordered in multiples of 4.",
-      "passed": true
-    }
-  ]
+{
+  "requestId": "R04",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "S200DriveMultipleOfFour",
+      "explanation": "Blocks the quote if Arcadia 12TB S200 hard drives are not ordered in multiples of 4.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "validate",
+      "triggerAction": "",
+      "triggerCondition": "PROD_QTY('ARC-HDD-12T','hardware') != INT(PROD_QTY('ARC-HDD-12T','hardware')/4)*4",
+      "triggerParams": {},
+      "triggerOrder": 100,
+      "triggerStop": false,
+      "actionType": "error",
+      "actionParams": {
+        "message": "Arcadia 12TB S200 hard drives must be ordered in multiples of 4."
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "A single validation rule blocks the quote when the quantity of the 12TB S200 hard drives is not a multiple of four.",
+  "selfTests": [
+    {
+      "description": "Valid 4\u2011unit S200 drive order triggers no error",
+      "quote": {
+        "quoteId": "T1",
+        "description": "Order 4 S200 drives",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-HDD-12T",
+              "quantity": 4
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    },
+    {
+      "description": "Invalid 3\u2011unit S200 drive order blocks quote",
+      "quote": {
+        "quoteId": "T2",
+        "description": "Order 3 S200 drives",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-HDD-12T",
+              "quantity": 3
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "error: Arcadia 12TB S200 hard drives must be ordered in multiples of 4.",
+      "passed": true
+    }
+  ]
 }

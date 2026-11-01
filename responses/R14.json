@@ -1,85 +1,85 @@
-{
-  "requestId": "R14",
-  "outcome": "rules",
-  "rules": [
-    {
-      "name": "ServerInstallDiscount",
-      "explanation": "$500 off Server installation and rack/stack line when quote has 10 or more servers.",
-      "sourceType": "Quote",
-      "sourceName": "Kestrel Standard Quote",
-      "scope": "Pricing",
-      "triggerType": "updatePrice",
-      "triggerAction": "",
-      "triggerCondition": "cpq_code=='KS-INST-SRV' && CAT_QTY('Hardware/Servers','hardware')>=10",
-      "triggerParams": {
-        "stage": "lineItemSubtotal"
-      },
-      "triggerOrder": 10,
-      "triggerStop": false,
-      "actionType": "addDiscount",
-      "actionParams": {
-        "label": "Server Install Discount",
-        "disUnit": "amount",
-        "disMethod": "fixed",
-        "disValue": 500.0
-      }
-    }
-  ],
-  "replaces": [],
-  "clarifications": [],
-  "explanation": "Adds a $500 discount to the Server installation and rack/stack line when the quote contains 10 or more servers.",
-  "selfTests": [
-    {
-      "description": "Positive case \u2013 10 servers triggers ServerInstallDiscount",
-      "quote": {
-        "quoteId": "T1",
-        "description": "10 servers with installation",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [
-            {
-              "code": "ARC-R450-B",
-              "quantity": 10
-            }
-          ],
-          "software": [],
-          "services": [
-            {
-              "code": "KS-INST-SRV",
-              "quantity": 10
-            }
-          ]
-        }
-      },
-      "expectation": "warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
-      "passed": true
-    },
-    {
-      "description": "Negative case \u2013 9 servers does not trigger discount",
-      "quote": {
-        "quoteId": "T2",
-        "description": "9 servers with installation",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [
-            {
-              "code": "ARC-R450-B",
-              "quantity": 9
-            }
-          ],
-          "software": [],
-          "services": [
-            {
-              "code": "KS-INST-SRV",
-              "quantity": 9
-            }
-          ]
-        }
-      },
-      "expectation": "warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
-      "passed": true
-    }
-  ]
+{
+  "requestId": "R14",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "ServerInstallDiscount",
+      "explanation": "$500 off Server installation and rack/stack line when quote has 10 or more servers.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Pricing",
+      "triggerType": "updatePrice",
+      "triggerAction": "",
+      "triggerCondition": "cpq_code=='KS-INST-SRV' && CAT_QTY('Hardware/Servers','hardware')>=10",
+      "triggerParams": {
+        "stage": "lineItemSubtotal"
+      },
+      "triggerOrder": 10,
+      "triggerStop": false,
+      "actionType": "addDiscount",
+      "actionParams": {
+        "label": "Server Install Discount",
+        "disUnit": "amount",
+        "disMethod": "fixed",
+        "disValue": 500.0
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Adds a $500 discount to the Server installation and rack/stack line when the quote contains 10 or more servers.",
+  "selfTests": [
+    {
+      "description": "Positive case \u2013 10 servers triggers ServerInstallDiscount",
+      "quote": {
+        "quoteId": "T1",
+        "description": "10 servers with installation",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 10
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "quantity": 10
+            }
+          ]
+        }
+      },
+      "expectation": "warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "Negative case \u2013 9 servers does not trigger discount",
+      "quote": {
+        "quoteId": "T2",
+        "description": "9 servers with installation",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 9
+            }
+          ],
+          "software": [],
+          "services": [
+            {
+              "code": "KS-INST-SRV",
+              "quantity": 9
+            }
+          ]
+        }
+      },
+      "expectation": "warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    }
+  ]
 }

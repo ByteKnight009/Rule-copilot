@@ -1,80 +1,80 @@
-{
-  "requestId": "R17",
-  "outcome": "rules",
-  "rules": [
-    {
-      "name": "ServiceDiscountOver75k",
-      "explanation": "10% off every services line when hardware list subtotal exceeds $75,000",
-      "sourceType": "Quote",
-      "sourceName": "Kestrel Standard Quote",
-      "scope": "Pricing",
-      "triggerType": "updatePrice",
-      "triggerAction": "",
-      "triggerCondition": "hardware_cpq_list_subtotal > 75000",
-      "triggerParams": {
-        "stage": "lineItemSubtotal"
-      },
-      "triggerOrder": 10,
-      "triggerStop": false,
-      "actionType": "addDiscount",
-      "actionParams": {
-        "label": "Hardware Volume Service Discount",
-        "disUnit": "percent",
-        "disMethod": "fixed",
-        "disValue": 10.0
-      }
-    }
-  ],
-  "replaces": [],
-  "clarifications": [
-    {
-      "question": "What quantity of hardware qualifies as a 'lot' for the service discount, and what discount percentage should be applied?",
-      "answer": "10% off every services line when the hardware section's list subtotal, before discounts, is over $75,000."
-    }
-  ],
-  "explanation": "Applies a 10% discount to all services line items when the hardware section\u2019s list subtotal (before any discounts) exceeds $75,000.",
-  "selfTests": [
-    {
-      "description": "Hardware list subtotal exceeds $75,000 \u2013 Service discount should apply",
-      "quote": {
-        "quoteId": "T1",
-        "description": "10 Arcadia R450 2U Rack Servers",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [
-            {
-              "code": "ARC-R450-B",
-              "quantity": 10
-            }
-          ],
-          "software": [],
-          "services": []
-        }
-      },
-      "expectation": "added KS-INST-SRV x10 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
-      "passed": true
-    },
-    {
-      "description": "Hardware list subtotal exactly $75,000 \u2013 Service discount should NOT apply",
-      "quote": {
-        "quoteId": "T2",
-        "description": "5 Arcadia R450 2U Rack Servers",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [
-            {
-              "code": "ARC-R450-B",
-              "quantity": 5
-            }
-          ],
-          "software": [],
-          "services": []
-        }
-      },
-      "expectation": "added KS-INST-SRV x5 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
-      "passed": true
-    }
-  ]
+{
+  "requestId": "R17",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "ServiceDiscountOver75k",
+      "explanation": "10% off every services line when hardware list subtotal exceeds $75,000",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Pricing",
+      "triggerType": "updatePrice",
+      "triggerAction": "",
+      "triggerCondition": "hardware_cpq_list_subtotal > 75000",
+      "triggerParams": {
+        "stage": "lineItemSubtotal"
+      },
+      "triggerOrder": 10,
+      "triggerStop": false,
+      "actionType": "addDiscount",
+      "actionParams": {
+        "label": "Hardware Volume Service Discount",
+        "disUnit": "percent",
+        "disMethod": "fixed",
+        "disValue": 10.0
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [
+    {
+      "question": "What quantity of hardware qualifies as a 'lot' for the service discount, and what discount percentage should be applied?",
+      "answer": "10% off every services line when the hardware section's list subtotal, before discounts, is over $75,000."
+    }
+  ],
+  "explanation": "Applies a 10% discount to all services line items when the hardware section\u2019s list subtotal (before any discounts) exceeds $75,000.",
+  "selfTests": [
+    {
+      "description": "Hardware list subtotal exceeds $75,000 \u2013 Service discount should apply",
+      "quote": {
+        "quoteId": "T1",
+        "description": "10 Arcadia R450 2U Rack Servers",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 10
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x10 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "Hardware list subtotal exactly $75,000 \u2013 Service discount should NOT apply",
+      "quote": {
+        "quoteId": "T2",
+        "description": "5 Arcadia R450 2U Rack Servers",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 5
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x5 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    }
+  ]
 }

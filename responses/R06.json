@@ -1,122 +1,122 @@
-{
-  "requestId": "R06",
-  "outcome": "rules",
-  "rules": [
-    {
-      "name": "Add42URackPer10RackServers",
-      "explanation": "Adds one 42U rack for every 10 rack servers (or part of 10). Tower servers are excluded.",
-      "sourceType": "Quote",
-      "sourceName": "Kestrel Standard Quote",
-      "scope": "Configuration",
-      "triggerType": "updateProductGroup",
-      "triggerAction": "",
-      "triggerCondition": "(PROD_QTY('ARC-R250-B','hardware')+PROD_QTY('ARC-R450-B','hardware')+PROD_QTY('ARC-R650-B','hardware'))>0",
-      "triggerParams": {},
-      "triggerOrder": 40,
-      "triggerStop": false,
-      "actionType": "addDeleteProduct",
-      "actionParams": {
-        "product": "42U server rack enclosure",
-        "productCode": "KS-RACK-42U",
-        "group": "hardware",
-        "quantity": "=INT((PROD_QTY('ARC-R250-B','hardware')+PROD_QTY('ARC-R450-B','hardware')+PROD_QTY('ARC-R650-B','hardware')+9)/10)"
-      }
-    },
-    {
-      "name": "Sync42URackQty",
-      "explanation": "Keeps the 42U rack quantity in sync with rack servers.",
-      "sourceType": "Quote",
-      "sourceName": "Kestrel Standard Quote",
-      "scope": "Configuration",
-      "triggerType": "updateProductGroup",
-      "triggerAction": "",
-      "triggerCondition": "(PROD_QTY('ARC-R250-B','hardware')+PROD_QTY('ARC-R450-B','hardware')+PROD_QTY('ARC-R650-B','hardware'))>0",
-      "triggerParams": {},
-      "triggerOrder": 45,
-      "triggerStop": false,
-      "actionType": "setQuantity",
-      "actionParams": {
-        "product": "42U server rack enclosure",
-        "productCode": "KS-RACK-42U",
-        "group": "hardware",
-        "quantity": "=INT((PROD_QTY('ARC-R250-B','hardware')+PROD_QTY('ARC-R450-B','hardware')+PROD_QTY('ARC-R650-B','hardware')+9)/10)"
-      }
-    }
-  ],
-  "replaces": [],
-  "clarifications": [],
-  "explanation": "Two rules are created: one to add/delete the 42U rack product and one to set its quantity. The quantity is calculated as the integer division of the total rack server count plus 9 by 10, which rounds up any partial group of 10. Tower servers are not included in the calculation.",
-  "selfTests": [
-    {
-      "description": "Positive case: 12 rack servers trigger 2 racks",
-      "quote": {
-        "quoteId": "T1",
-        "description": "12 rack servers",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [
-            {
-              "code": "ARC-R250-B",
-              "quantity": 5
-            },
-            {
-              "code": "ARC-R450-B",
-              "quantity": 4
-            },
-            {
-              "code": "ARC-R650-B",
-              "quantity": 3
-            }
-          ],
-          "software": [],
-          "services": []
-        }
-      },
-      "expectation": "added KS-INST-SRV x12 to services; added KS-RACK-42U x2 to hardware; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
-      "passed": true
-    },
-    {
-      "description": "Boundary case: 0 rack servers, no racks added",
-      "quote": {
-        "quoteId": "T2",
-        "description": "No rack servers, only tower",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [
-            {
-              "code": "ARC-T150-B",
-              "quantity": 2
-            }
-          ],
-          "software": [],
-          "services": []
-        }
-      },
-      "expectation": "added KS-INST-SRV x2 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
-      "passed": true
-    },
-    {
-      "description": "Boundary case: 9 rack servers triggers 1 rack",
-      "quote": {
-        "quoteId": "T3",
-        "description": "9 rack servers",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [
-            {
-              "code": "ARC-R250-B",
-              "quantity": 9
-            }
-          ],
-          "software": [],
-          "services": []
-        }
-      },
-      "expectation": "added KS-INST-SRV x9 to services; added KS-RACK-42U x1 to hardware; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
-      "passed": true
-    }
-  ]
+{
+  "requestId": "R06",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "Add42URackPer10RackServers",
+      "explanation": "Adds one 42U rack for every 10 rack servers (or part of 10). Tower servers are excluded.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "updateProductGroup",
+      "triggerAction": "",
+      "triggerCondition": "(PROD_QTY('ARC-R250-B','hardware')+PROD_QTY('ARC-R450-B','hardware')+PROD_QTY('ARC-R650-B','hardware'))>0",
+      "triggerParams": {},
+      "triggerOrder": 40,
+      "triggerStop": false,
+      "actionType": "addDeleteProduct",
+      "actionParams": {
+        "product": "42U server rack enclosure",
+        "productCode": "KS-RACK-42U",
+        "group": "hardware",
+        "quantity": "=INT((PROD_QTY('ARC-R250-B','hardware')+PROD_QTY('ARC-R450-B','hardware')+PROD_QTY('ARC-R650-B','hardware')+9)/10)"
+      }
+    },
+    {
+      "name": "Sync42URackQty",
+      "explanation": "Keeps the 42U rack quantity in sync with rack servers.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "updateProductGroup",
+      "triggerAction": "",
+      "triggerCondition": "(PROD_QTY('ARC-R250-B','hardware')+PROD_QTY('ARC-R450-B','hardware')+PROD_QTY('ARC-R650-B','hardware'))>0",
+      "triggerParams": {},
+      "triggerOrder": 45,
+      "triggerStop": false,
+      "actionType": "setQuantity",
+      "actionParams": {
+        "product": "42U server rack enclosure",
+        "productCode": "KS-RACK-42U",
+        "group": "hardware",
+        "quantity": "=INT((PROD_QTY('ARC-R250-B','hardware')+PROD_QTY('ARC-R450-B','hardware')+PROD_QTY('ARC-R650-B','hardware')+9)/10)"
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Two rules are created: one to add/delete the 42U rack product and one to set its quantity. The quantity is calculated as the integer division of the total rack server count plus 9 by 10, which rounds up any partial group of 10. Tower servers are not included in the calculation.",
+  "selfTests": [
+    {
+      "description": "Positive case: 12 rack servers trigger 2 racks",
+      "quote": {
+        "quoteId": "T1",
+        "description": "12 rack servers",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "quantity": 5
+            },
+            {
+              "code": "ARC-R450-B",
+              "quantity": 4
+            },
+            {
+              "code": "ARC-R650-B",
+              "quantity": 3
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x12 to services; added KS-RACK-42U x2 to hardware; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "Boundary case: 0 rack servers, no racks added",
+      "quote": {
+        "quoteId": "T2",
+        "description": "No rack servers, only tower",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-T150-B",
+              "quantity": 2
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x2 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "Boundary case: 9 rack servers triggers 1 rack",
+      "quote": {
+        "quoteId": "T3",
+        "description": "9 rack servers",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R250-B",
+              "quantity": 9
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x9 to services; added KS-RACK-42U x1 to hardware; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    }
+  ]
 }

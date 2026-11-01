@@ -1,9 +1,9 @@
-{
-  "requestId": "R19",
-  "outcome": "unsupported",
-  "rules": [],
-  "replaces": [],
-  "clarifications": [],
-  "explanation": "Rules cannot send emails or trigger external notifications.",
-  "selfTests": []
+{
+  "requestId": "R19",
+  "outcome": "unsupported",
+  "rules": [],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Rules cannot send emails or trigger external notifications.",
+  "selfTests": []
 }
