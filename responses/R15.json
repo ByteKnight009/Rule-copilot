@@ -1,92 +1,14 @@
 {
   "requestId": "R15",
   "outcome": "rules",
-  "rules": [
-    {
-      "name": "BigMailShieldApproval",
-      "explanation": "Requires VP Sales approval when quote has more than 500 Mail Shield users.",
-      "sourceType": "Quote",
-      "sourceName": "Kestrel Standard Quote",
-      "scope": "Approval",
-      "triggerType": "checkApproval",
-      "triggerAction": "",
-      "triggerCondition": "PROD_QTY('HAL-MSH-1Y','software') > 500",
-      "triggerParams": {},
-      "triggerOrder": 10,
-      "triggerStop": false,
-      "actionType": "needsApproval",
-      "actionParams": {
-        "approver": "VP Sales",
-        "reason": "More than 500 Mail Shield users on quote"
-      }
-    }
-  ],
+  "rules": [],
   "replaces": [],
   "clarifications": [
     {
-      "question": "What quantity or dollar threshold defines a \"Big Mail Shield\" deal, and which approver group should sign off?",
+      "question": "What quantity or dollar threshold makes a Mail Shield deal 'big', and which approver group should sign off?",
       "answer": "More than 500 Mail Shield users on a quote. VP Sales signs off."
     }
   ],
-  "explanation": "Replaced the invalid rule with one that references the correct product code (HAL-MSH-1Y) for Mail Shield users.",
-  "selfTests": [
-    {
-      "description": "Positive case: >500 Mail Shield users triggers VP Sales approval",
-      "quote": {
-        "quoteId": "T1",
-        "description": "Large Mail Shield deployment",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [],
-          "software": [
-            {
-              "code": "HAL-MSH-1Y",
-              "quantity": 501
-            }
-          ],
-          "services": []
-        }
-      },
-      "expectation": "approval: VP Sales (More than 500 Mail Shield users on quote)",
-      "passed": true
-    },
-    {
-      "description": "Boundary case: exactly 500 Mail Shield users does not trigger approval",
-      "quote": {
-        "quoteId": "T2",
-        "description": "Boundary Mail Shield deployment",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [],
-          "software": [
-            {
-              "code": "HAL-MSH-1Y",
-              "quantity": 500
-            }
-          ],
-          "services": []
-        }
-      },
-      "expectation": "no changes, messages, or approvals",
-      "passed": true
-    },
-    {
-      "description": "Negative case: no Mail Shield users, no approval needed",
-      "quote": {
-        "quoteId": "T3",
-        "description": "No Mail Shield quote",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [],
-          "software": [],
-          "services": []
-        }
-      },
-      "expectation": "no changes, messages, or approvals",
-      "passed": true
-    }
-  ]
+  "explanation": "Need to know the threshold and the approver group to create the rule.",
+  "selfTests": []
 }

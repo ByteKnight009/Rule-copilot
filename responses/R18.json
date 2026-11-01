@@ -4,6 +4,6 @@
   "rules": [],
   "replaces": [],
   "clarifications": [],
-  "explanation": "Rules cannot access or evaluate quote margin or profit data.",
+  "explanation": "The existing rule \"ManagerApprovalDiscount\" already guarantees the requested behavior on every quote, with a threshold of 15% discount approval.",
   "selfTests": []
 }

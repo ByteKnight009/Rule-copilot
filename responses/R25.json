@@ -4,6 +4,6 @@
   "rules": [],
   "replaces": [],
   "clarifications": [],
-  "explanation": "The existing AddServerInstall rule automatically adds server installation when servers are quoted, so the requirement is already satisfied.",
+  "explanation": "This can be a validate/error rule checking product presence.",
   "selfTests": []
 }

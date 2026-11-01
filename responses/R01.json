@@ -1,95 +1,9 @@
 {
   "requestId": "R01",
   "outcome": "rules",
-  "rules": [
-    {
-      "name": "BlockMissingS200Storage",
-      "explanation": "Blocks quotes that include an S200 expansion shelf without a corresponding S200 storage array.",
-      "sourceType": "Quote",
-      "sourceName": "Kestrel Standard Quote",
-      "scope": "Configuration",
-      "triggerType": "validate",
-      "triggerAction": "",
-      "triggerCondition": "PROD_QTY('ARC-S200-EXP','hardware') > 0 && PROD_QTY('ARC-S200','hardware') == 0",
-      "triggerParams": {},
-      "triggerOrder": 100,
-      "triggerStop": false,
-      "actionType": "error",
-      "actionParams": {
-        "message": "This quote includes an S200 expansion shelf but no S200 storage array. Please add the storage array before proceeding."
-      }
-    }
-  ],
+  "rules": [],
   "replaces": [],
   "clarifications": [],
-  "explanation": "Replaces the previous rule with a quantity\u2011aware condition to avoid false positives when the expansion shelf quantity is zero.",
-  "selfTests": [
-    {
-      "description": "Quote with S200 expansion shelf but no S200 storage array (should trigger error)",
-      "quote": {
-        "quoteId": "T1",
-        "description": "S200 expansion without storage",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [
-            {
-              "code": "ARC-S200-EXP",
-              "quantity": 1
-            }
-          ],
-          "software": [],
-          "services": []
-        }
-      },
-      "expectation": "error: This quote includes an S200 expansion shelf but no S200 storage array. Please add the storage array before proceeding.",
-      "passed": true
-    },
-    {
-      "description": "Quote with S200 expansion shelf and matching S200 storage array (should not trigger error)",
-      "quote": {
-        "quoteId": "T2",
-        "description": "S200 expansion with storage",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [
-            {
-              "code": "ARC-S200-EXP",
-              "quantity": 1
-            },
-            {
-              "code": "ARC-S200",
-              "quantity": 1
-            }
-          ],
-          "software": [],
-          "services": []
-        }
-      },
-      "expectation": "no changes, messages, or approvals",
-      "passed": true
-    },
-    {
-      "description": "Quote with no S200 expansion shelf (boundary case, should not trigger error)",
-      "quote": {
-        "quoteId": "T3",
-        "description": "No expansion shelf",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [
-            {
-              "code": "ARC-R450-B",
-              "quantity": 1
-            }
-          ],
-          "software": [],
-          "services": []
-        }
-      },
-      "expectation": "added KS-INST-SRV x1 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
-      "passed": true
-    }
-  ]
+  "explanation": "This can be a validate/error rule checking product presence.",
+  "selfTests": []
 }

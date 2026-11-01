@@ -4,6 +4,6 @@
   "rules": [],
   "replaces": [],
   "clarifications": [],
-  "explanation": "Rules cannot perform dynamic selection based on customer-provided throughput.",
+  "explanation": "Rules cannot interact with customers or perform dynamic solvers.",
   "selfTests": []
 }
