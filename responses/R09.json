@@ -1,125 +1,125 @@
-{
-  "requestId": "R09",
-  "outcome": "rules",
-  "rules": [
-    {
-      "name": "AddCat6PerAP",
-      "explanation": "Adds 7\u2011ft Cat6 patch cables per access point, rounded up to a full pack of 10, and removes them when no access points remain.",
-      "sourceType": "Quote",
-      "sourceName": "Kestrel Standard Quote",
-      "scope": "Configuration",
-      "triggerType": "updateProductGroup",
-      "triggerAction": "",
-      "triggerCondition": "HAS_PROD('BLN-AP5','hardware') || HAS_PROD('BLN-AP7','hardware') || HAS_PROD('BLN-AP7-OUT','hardware')",
-      "triggerParams": {},
-      "triggerOrder": 40,
-      "triggerStop": false,
-      "actionType": "addDeleteProduct",
-      "actionParams": {
-        "product": "Cat6 7 ft patch cable",
-        "productCode": "KS-CAT6-07",
-        "group": "hardware",
-        "quantity": "=10 * INT((PROD_QTY('BLN-AP5','hardware') + PROD_QTY('BLN-AP7','hardware') + PROD_QTY('BLN-AP7-OUT','hardware') + 9)/10)"
-      }
-    },
-    {
-      "name": "SyncCat6QtyPerAP",
-      "explanation": "Keeps the quantity of 7\u2011ft Cat6 patch cables in sync with the number of access points, rounded up to a full pack of 10.",
-      "sourceType": "Quote",
-      "sourceName": "Kestrel Standard Quote",
-      "scope": "Configuration",
-      "triggerType": "updateProductGroup",
-      "triggerAction": "",
-      "triggerCondition": "HAS_PROD('BLN-AP5','hardware') || HAS_PROD('BLN-AP7','hardware') || HAS_PROD('BLN-AP7-OUT','hardware')",
-      "triggerParams": {},
-      "triggerOrder": 45,
-      "triggerStop": false,
-      "actionType": "setQuantity",
-      "actionParams": {
-        "product": "Cat6 7 ft patch cable",
-        "productCode": "KS-CAT6-07",
-        "group": "hardware",
-        "quantity": "=10 * INT((PROD_QTY('BLN-AP5','hardware') + PROD_QTY('BLN-AP7','hardware') + PROD_QTY('BLN-AP7-OUT','hardware') + 9)/10)"
-      }
-    }
-  ],
-  "replaces": [],
-  "clarifications": [],
-  "explanation": "Two rules are created: one to add/remove the Cat6 7\u2011ft patch cable when any access point is present, and another to keep its quantity in sync, rounding up to full packs of 10. The rules trigger on the presence of any of the three access point products.",
-  "selfTests": [
-    {
-      "description": "Positive: 3 APs trigger 10 Cat6 cables",
-      "quote": {
-        "quoteId": "T1",
-        "description": "3 APs",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [
-            {
-              "code": "BLN-AP5",
-              "quantity": 1
-            },
-            {
-              "code": "BLN-AP7",
-              "quantity": 1
-            },
-            {
-              "code": "BLN-AP7-OUT",
-              "quantity": 1
-            }
-          ],
-          "software": [],
-          "services": []
-        }
-      },
-      "expectation": "added KS-CAT6-07 x10 to hardware",
-      "passed": true
-    },
-    {
-      "description": "Negative: No APs, no Cat6 added",
-      "quote": {
-        "quoteId": "T2",
-        "description": "No APs",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [],
-          "software": [],
-          "services": []
-        }
-      },
-      "expectation": "no changes, messages, or approvals",
-      "passed": true
-    },
-    {
-      "description": "Boundary: 9 APs triggers 10 packs (90 cables)",
-      "quote": {
-        "quoteId": "T3",
-        "description": "9 APs",
-        "priceBook": "Kestrel List 2026",
-        "asOfDate": "2026-10-20",
-        "groups": {
-          "hardware": [
-            {
-              "code": "BLN-AP5",
-              "quantity": 3
-            },
-            {
-              "code": "BLN-AP7",
-              "quantity": 3
-            },
-            {
-              "code": "BLN-AP7-OUT",
-              "quantity": 3
-            }
-          ],
-          "software": [],
-          "services": []
-        }
-      },
-      "expectation": "added KS-CAT6-07 x10 to hardware",
-      "passed": true
-    }
-  ]
+{
+  "requestId": "R09",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "AddCat6PerAP",
+      "explanation": "Adds 7\u2011ft Cat6 patch cables per access point, rounded up to a full pack of 10, and removes them when no access points remain.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "updateProductGroup",
+      "triggerAction": "",
+      "triggerCondition": "HAS_PROD('BLN-AP5','hardware') || HAS_PROD('BLN-AP7','hardware') || HAS_PROD('BLN-AP7-OUT','hardware')",
+      "triggerParams": {},
+      "triggerOrder": 40,
+      "triggerStop": false,
+      "actionType": "addDeleteProduct",
+      "actionParams": {
+        "product": "Cat6 7 ft patch cable",
+        "productCode": "KS-CAT6-07",
+        "group": "hardware",
+        "quantity": "=10 * INT((PROD_QTY('BLN-AP5','hardware') + PROD_QTY('BLN-AP7','hardware') + PROD_QTY('BLN-AP7-OUT','hardware') + 9)/10)"
+      }
+    },
+    {
+      "name": "SyncCat6QtyPerAP",
+      "explanation": "Keeps the quantity of 7\u2011ft Cat6 patch cables in sync with the number of access points, rounded up to a full pack of 10.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "updateProductGroup",
+      "triggerAction": "",
+      "triggerCondition": "HAS_PROD('BLN-AP5','hardware') || HAS_PROD('BLN-AP7','hardware') || HAS_PROD('BLN-AP7-OUT','hardware')",
+      "triggerParams": {},
+      "triggerOrder": 45,
+      "triggerStop": false,
+      "actionType": "setQuantity",
+      "actionParams": {
+        "product": "Cat6 7 ft patch cable",
+        "productCode": "KS-CAT6-07",
+        "group": "hardware",
+        "quantity": "=10 * INT((PROD_QTY('BLN-AP5','hardware') + PROD_QTY('BLN-AP7','hardware') + PROD_QTY('BLN-AP7-OUT','hardware') + 9)/10)"
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Two rules are created: one to add/remove the Cat6 7\u2011ft patch cable when any access point is present, and another to keep its quantity in sync, rounding up to full packs of 10. The rules trigger on the presence of any of the three access point products.",
+  "selfTests": [
+    {
+      "description": "Positive: 3 APs trigger 10 Cat6 cables",
+      "quote": {
+        "quoteId": "T1",
+        "description": "3 APs",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP5",
+              "quantity": 1
+            },
+            {
+              "code": "BLN-AP7",
+              "quantity": 1
+            },
+            {
+              "code": "BLN-AP7-OUT",
+              "quantity": 1
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-CAT6-07 x10 to hardware",
+      "passed": true
+    },
+    {
+      "description": "Negative: No APs, no Cat6 added",
+      "quote": {
+        "quoteId": "T2",
+        "description": "No APs",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    },
+    {
+      "description": "Boundary: 9 APs triggers 10 packs (90 cables)",
+      "quote": {
+        "quoteId": "T3",
+        "description": "9 APs",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "BLN-AP5",
+              "quantity": 3
+            },
+            {
+              "code": "BLN-AP7",
+              "quantity": 3
+            },
+            {
+              "code": "BLN-AP7-OUT",
+              "quantity": 3
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-CAT6-07 x10 to hardware",
+      "passed": true
+    }
+  ]
 }

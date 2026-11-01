@@ -1,4 +1,4 @@
-"""Shared data structures supporting both Member A and Member B field names."""
+﻿"""Shared data structures supporting both Member A and Member B field names."""
 from typing import List, Dict, Any, Optional
 
 
@@ -46,4 +46,4 @@ class RuleDraft:
         self.assumptions = list(assumptions) if assumptions else []
         self.error = error
         for k, v in kwargs.items():
-            setattr(self, k, v)
+            setattr(self, k, v)

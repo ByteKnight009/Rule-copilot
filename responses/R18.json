@@ -1,9 +1,9 @@
-{
-  "requestId": "R18",
-  "outcome": "unsupported",
-  "rules": [],
-  "replaces": [],
-  "clarifications": [],
-  "explanation": "Rules cannot access or evaluate quote margin or profit data.",
-  "selfTests": []
+{
+  "requestId": "R18",
+  "outcome": "unsupported",
+  "rules": [],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Rules cannot access or evaluate quote margin or profit data.",
+  "selfTests": []
 }

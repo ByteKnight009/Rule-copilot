@@ -1,4 +1,4 @@
-"""Main pipeline orchestrating Triage -> Clarification -> Rule Generation -> Validation & Self-Test Repair."""
+﻿"""Main pipeline orchestrating Triage -> Clarification -> Rule Generation -> Validation & Self-Test Repair."""
 from rulesim import validate_rules
 from .triage import analyze_request
 from .rule_gen import generate_or_repair_rules
