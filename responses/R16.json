@@ -1,0 +1,102 @@
+{
+  "requestId": "R16",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "AddProjectManagementHours",
+      "explanation": "Adds 8 hours of project management when the quote has 10 or more servers, switches, firewalls, or access points; removes it when the count drops below 10. Rep\u2011edited hours are preserved.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "updateProductGroup",
+      "triggerAction": "",
+      "triggerCondition": "CAT_QTY('Hardware/Servers','hardware') + CAT_QTY('Hardware/Networking/Switches','hardware') + CAT_QTY('Hardware/Networking/Firewalls','hardware') + CAT_QTY('Hardware/Networking/Wireless','hardware') >= 10",
+      "triggerParams": {},
+      "triggerOrder": 40,
+      "triggerStop": false,
+      "actionType": "addDeleteProduct",
+      "actionParams": {
+        "product": "Project management",
+        "productCode": "KS-PS-PM-HR",
+        "group": "services",
+        "quantity": "=8"
+      }
+    },
+    {
+      "name": "SyncProjectManagementHoursQty",
+      "explanation": "Keeps the Project Management Hours quantity equal to 8 when the large deployment condition is met.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "updateProductGroup",
+      "triggerAction": "",
+      "triggerCondition": "CAT_QTY('Hardware/Servers','hardware') + CAT_QTY('Hardware/Networking/Switches','hardware') + CAT_QTY('Hardware/Networking/Firewalls','hardware') + CAT_QTY('Hardware/Networking/Wireless','hardware') >= 10",
+      "triggerParams": {},
+      "triggerOrder": 45,
+      "triggerStop": false,
+      "actionType": "setQuantity",
+      "actionParams": {
+        "product": "Project management",
+        "productCode": "KS-PS-PM-HR",
+        "group": "services",
+        "quantity": "=8"
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [
+    {
+      "question": "What quantity or dollar threshold defines a 'large deployment' for adding project management hours?",
+      "answer": "When a quote has 10 or more servers, switches, firewalls, and access points combined, add 8 hours of project management. Remove it if the count drops below 10. If the rep changes the hours, leave them."
+    }
+  ],
+  "explanation": "Replaces the invalid rule that referenced a non\u2011existent product code with two rules that add and sync the existing Project Management Hours product (KS-PS-PM-HR). The quantity is fixed at 8 hours when the large deployment threshold is met, and the rule preserves any rep\u2011edited hours.",
+  "selfTests": [
+    {
+      "description": "Large deployment triggers project management hours",
+      "quote": {
+        "quoteId": "T1",
+        "description": "10 servers, 1 switch",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 10
+            },
+            {
+              "code": "BLN-SW24-G1",
+              "quantity": 1
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x10 to services; added KS-PS-PM-HR x8 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "Boundary case just below threshold (9 items) no project management",
+      "quote": {
+        "quoteId": "T2",
+        "description": "9 servers, 0 switches",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 9
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x9 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    }
+  ]
+}

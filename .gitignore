@@ -1,4 +1,4 @@
-﻿# Python & Virtual Env
+# Python & Virtual Env
 __pycache__/
 *.py[cod]
 .venv/
@@ -11,15 +11,11 @@ env/
 .vscode/
 .DS_Store
 
-# Temporary test outputs (keep final dev responses when ready)
 *.log
 report.json
 
 api_key.txt
 
 api_key.txt
-responses/
 api_key.txt
-responses/
 api_key.txt
-responses/

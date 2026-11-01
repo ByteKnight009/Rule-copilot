@@ -1,0 +1,9 @@
+{
+  "requestId": "R20",
+  "outcome": "unsupported",
+  "rules": [],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Rules cannot perform dynamic selection based on customer-provided throughput.",
+  "selfTests": []
+}

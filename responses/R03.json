@@ -1,0 +1,90 @@
+{
+  "requestId": "R03",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "PreventDuplicateHalcyonEndpoints",
+      "explanation": "Blocks quotes that contain both Halcyon Secure Endpoint and Halcyon Endpoint Lite.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Configuration",
+      "triggerType": "validate",
+      "triggerAction": "",
+      "triggerCondition": "HAS_PROD('HAL-SEP-1Y','software') && HAS_PROD('HAL-EPL-1Y','software')",
+      "triggerParams": {},
+      "triggerOrder": 100,
+      "triggerStop": false,
+      "actionType": "error",
+      "actionParams": {
+        "message": "Halcyon Secure Endpoint and Halcyon Endpoint Lite cannot be quoted together."
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "An error rule is added to prevent both products from appearing on the same quote.",
+  "selfTests": [
+    {
+      "description": "Quote containing both Halcyon Secure Endpoint and Halcyon Endpoint Lite triggers error",
+      "quote": {
+        "quoteId": "T1",
+        "description": "Both Secure Endpoint and Endpoint Lite",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "quantity": 1
+            },
+            {
+              "code": "HAL-EPL-1Y",
+              "quantity": 1
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "error: Halcyon Secure Endpoint and Halcyon Endpoint Lite cannot be quoted together.",
+      "passed": true
+    },
+    {
+      "description": "Quote with only one Halcyon Endpoint product does not trigger error",
+      "quote": {
+        "quoteId": "T2",
+        "description": "Only Secure Endpoint",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [
+            {
+              "code": "HAL-SEP-1Y",
+              "quantity": 1
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    },
+    {
+      "description": "Quote with no Halcyon Endpoint products does not trigger error",
+      "quote": {
+        "quoteId": "T3",
+        "description": "No Endpoint products",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    }
+  ]
+}

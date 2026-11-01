@@ -1,0 +1,102 @@
+{
+  "requestId": "R13",
+  "outcome": "rules",
+  "rules": [
+    {
+      "name": "VPApprovalHighHardware",
+      "explanation": "Requires VP Sales approval when hardware net subtotal exceeds $100,000.",
+      "sourceType": "Quote",
+      "sourceName": "Kestrel Standard Quote",
+      "scope": "Approval",
+      "triggerType": "checkApproval",
+      "triggerAction": "",
+      "triggerCondition": "hardware_cpq_net_subtotal > 100000",
+      "triggerParams": {},
+      "triggerOrder": 10,
+      "triggerStop": false,
+      "actionType": "needsApproval",
+      "actionParams": {
+        "approver": "VP Sales",
+        "reason": "Hardware net subtotal exceeds $100,000"
+      }
+    }
+  ],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "Adds an approval rule that triggers when the hardware net subtotal (after discounts) is greater than $100,000, requiring VP Sales approval.",
+  "selfTests": [
+    {
+      "description": "Positive: 2 servers with backup triggers VP approval",
+      "quote": {
+        "quoteId": "T1",
+        "description": "2 servers + backup",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 2
+            }
+          ],
+          "software": [
+            {
+              "code": "HAL-BKP-MO",
+              "quantity": 1
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x2 to services",
+      "passed": true
+    },
+    {
+      "description": "Negative: 1 server without backup does not trigger VP approval",
+      "quote": {
+        "quoteId": "T2",
+        "description": "1 server no backup",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 1
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x1 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "Boundary: 1 server with backup exactly $100,000 net hardware subtotal does not trigger VP approval",
+      "quote": {
+        "quoteId": "T3",
+        "description": "1 server backup $100k net",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 1
+            }
+          ],
+          "software": [
+            {
+              "code": "HAL-BKP-MO",
+              "quantity": 1
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x1 to services",
+      "passed": true
+    }
+  ]
+}

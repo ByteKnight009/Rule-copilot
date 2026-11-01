@@ -1,0 +1,9 @@
+{
+  "requestId": "R25",
+  "outcome": "already_covered",
+  "rules": [],
+  "replaces": [],
+  "clarifications": [],
+  "explanation": "The existing AddServerInstall rule automatically adds server installation when servers are quoted, so the requirement is already satisfied.",
+  "selfTests": []
+}

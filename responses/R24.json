@@ -1,0 +1,85 @@
+{
+  "requestId": "R24",
+  "outcome": "rules",
+  "rules": [],
+  "replaces": [
+    "ManagerApprovalDiscount"
+  ],
+  "clarifications": [],
+  "explanation": "Removed the ManagerApprovalDiscount rule as per admin request; no approval required for discounts.",
+  "selfTests": [
+    {
+      "description": "Quote with servers but no backup \u2013 should trigger warning",
+      "quote": {
+        "quoteId": "T1",
+        "description": "Servers without backup",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R450-B",
+              "quantity": 2
+            }
+          ],
+          "software": [
+            {
+              "code": "HAL-EPL-1Y",
+              "quantity": 1
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x2 to services; warning: This quote includes servers but no Halcyon Cloud Backup. Consider adding backup.",
+      "passed": true
+    },
+    {
+      "description": "Quote with servers and backup \u2013 no warning",
+      "quote": {
+        "quoteId": "T2",
+        "description": "Servers with backup",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-R650-B",
+              "quantity": 1
+            }
+          ],
+          "software": [
+            {
+              "code": "HAL-BKP-MO",
+              "quantity": 1
+            }
+          ],
+          "services": []
+        }
+      },
+      "expectation": "added KS-INST-SRV x1 to services",
+      "passed": true
+    },
+    {
+      "description": "Quote with no servers \u2013 no warning",
+      "quote": {
+        "quoteId": "T3",
+        "description": "No servers",
+        "priceBook": "Kestrel List 2026",
+        "asOfDate": "2026-10-20",
+        "groups": {
+          "hardware": [
+            {
+              "code": "ARC-SSD-3T8",
+              "quantity": 4
+            }
+          ],
+          "software": [],
+          "services": []
+        }
+      },
+      "expectation": "no changes, messages, or approvals",
+      "passed": true
+    }
+  ]
+}
