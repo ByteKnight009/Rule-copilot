@@ -12,6 +12,8 @@ import logging
 import re
 from typing import Any
 
+from copilot.llm import LLMRateLimitError
+
 try:
     from copilot.contracts import TriageDecision
 except (ImportError, AttributeError):
@@ -417,6 +419,8 @@ def analyze_request(
             if parsed is not None:
                 break
             log.warning("[%s] No JSON found in LLM output (attempt %d)", request_id, attempt)
+        except LLMRateLimitError:
+            raise  # fail loudly; do not silently fall back to a guessed outcome
         except Exception:
             log.exception("[%s] LLM call failed (attempt %d)", request_id, attempt)
 

@@ -1,4 +1,4 @@
-"""Main pipeline orchestrating Triage -> Clarification -> Rule Generation -> Validation & Self-Test Repair."""
+﻿"""Main pipeline orchestrating Triage -> Clarification -> Rule Generation -> Validation & Self-Test Repair."""
 from rulesim import validate_rules
 from .triage import analyze_request
 from .rule_gen import generate_or_repair_rules
@@ -12,13 +12,11 @@ def process_request(rid: str, request_text: str, ctx, prompt_ctx: str, llm, ask_
     clarifications = []
 
     # 1. Stage 1: Triage & Ambiguity Check
-    triage = analyze_request(rid, request_text, prompt_ctx, llm, allow_clarification=True)
+    triage = analyze_request(rid, request_text, prompt_ctx, llm)
 
     if triage.needs_clarification and triage.clarifying_question:
         answer = ask_oracle(triage.clarifying_question)
         clarifications.append({"question": triage.clarifying_question, "answer": answer})
-        augmented_text = f"{request_text}\n\nAdmin Clarification:\nQ: {triage.clarifying_question}\nA: {answer}"
-        triage = analyze_request(rid, augmented_text, prompt_ctx, llm, allow_clarification=False)
 
     # 2. Early Exit for Unsupported or Already Covered
     if triage.outcome in ("unsupported", "already_covered"):
@@ -37,6 +35,7 @@ def process_request(rid: str, request_text: str, ctx, prompt_ctx: str, llm, ask_
     feedback = None
     last_valid_draft = None
     last_valid_tests = []
+    sim_repairs = 0  # simulator feedback comes from model-written tests; allow only one repair on it
 
     for attempt in range(MAX_REPAIR_ATTEMPTS):
         draft = generate_or_repair_rules(
@@ -51,14 +50,28 @@ def process_request(rid: str, request_text: str, ctx, prompt_ctx: str, llm, ask_
         valid_replaces = [r for r in draft.replaces if r in existing_names]
         active_existing = [n for n in existing_names if n not in valid_replaces]
 
-        # Step 3a: Deterministic Validator Check (JSON schema, MFEL grammar, product/category/group references)
-        val_errors = validate_rules(draft.rules, ctx, existing_names=active_existing) if draft.rules else []
+        # Pure removal case (e.g. R24: rules=[] and replaces=['ManagerApprovalDiscount'])
+        if not draft.rules and valid_replaces:
+            draft.replaces = valid_replaces
+            last_valid_draft = draft
+            _, last_valid_tests, _ = run_self_tests(
+                request_text, clarifications, [], valid_replaces, ctx, prompt_ctx, llm
+            )
+            break
+
+        # If model returned empty rules when it wasn't a removal, force retry
+        if not draft.rules and not valid_replaces:
+            prev_rules = []
+            feedback = ["VALIDATOR ERROR: You returned an empty 'rules' list, but this request requires at least one rule."]
+            continue
+
+        # Step 3a: Deterministic Validator Check
+        val_errors = validate_rules(draft.rules, ctx, existing_names=active_existing)
         if val_errors:
             prev_rules = draft.rules
             feedback = [f"VALIDATOR ERROR: {e}" for e in val_errors]
             continue
 
-        # Save as fallback in case self-test expectations are overly strict on a later attempt
         draft.replaces = valid_replaces
         last_valid_draft = draft
 
@@ -68,7 +81,8 @@ def process_request(rid: str, request_text: str, ctx, prompt_ctx: str, llm, ask_
         )
         last_valid_tests = self_tests_out
 
-        if not passed and attempt < MAX_REPAIR_ATTEMPTS - 1:
+        if not passed and sim_repairs < 1 and attempt < MAX_REPAIR_ATTEMPTS - 1:
+            sim_repairs += 1
             prev_rules = draft.rules
             feedback = [f"SIMULATOR BEHAVIOR CHECK: {f}" for f in sim_failures]
             continue
